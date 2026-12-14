@@ -1,0 +1,3442 @@
+/* ============================================================
+   Yashika & Vidur — Main Invite
+   Intro (wax-sealed envelope) · Hero (garden courtyard) ·
+   Scratch the date · Invitation
+   House rules: border-radius 0 everywhere, no plates behind marks.
+   ============================================================ */
+
+/* The couple's names — Anastasia Script, as on prerna-weds-krishna: a
+   copperplate with huge flourished capitals over a small x-height (278
+   against a 730 cap), so it reads as a signature. Names only; every
+   other script line stays on Great Vibes. Subset woff2 (Latin + quotes),
+   the source TTF is not shipped. */
+@font-face {
+  font-family: "Anastasia Script";
+  src: url("assets/font/anastasia_script.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* the site's wine — sampled off the first (wine) envelope film; the
+     seal on the ivory one carries the same red family */
+  --wine: #6e1a2e;
+  --wine-deep: #4c0f1f;
+  /* the rose of the names on the family's printed card */
+  --rose: #a62a5a;
+  /* the names: a deep berry-wine, the envelope's own wine lifted a
+     touch towards rose — reads on the pastel sky and on the card's
+     ivory alike, where the old #a62a5a magenta went candy-pink */
+  --name-ink: #7e1c40;
+  --rose-soft: #c45d82;
+  /* the card's olive for the request lines and parents */
+  --olive: #4f5934;
+  --gold: #b8904f;
+  --gold-deep: #8a6431;
+  --gold-light: #e7cf9c;
+  --ivory: #fffaf3;
+  --blush: #f7e6df;
+  --paper: #f3eadd;
+
+  --font-script: 'Great Vibes', 'Pinyon Script', cursive;
+  --font-name: 'Anastasia Script', 'Great Vibes', cursive;
+  --font-date: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --font-caps: 'Cinzel', 'Times New Roman', serif;
+  --font-body: 'Cormorant Garamond', Georgia, serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; border-radius: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* NOT scroll-behavior:smooth — every scroll here that should glide asks
+     for it itself, and a global smooth turns script scrolls into steps */
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--blush);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--wine);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img, video, canvas { display: block; }
+img { -webkit-user-drag: none; user-select: none; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+p { margin: 0; }
+h1, h2 { margin: 0; font-weight: 400; }
+
+/* date ordinals (15th, 22nd): raised by position, not vertical-align,
+   so a superscript never pushes its line taller than its neighbours */
+sup {
+  position: relative;
+  top: -0.62em;
+  margin-left: 0.04em;
+  font-size: 0.55em;
+  line-height: 0;
+  letter-spacing: 0.02em;
+  vertical-align: baseline;
+}
+
+
+/* ============================================================
+   SECTION 1 — INTRO
+   ============================================================ */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  /* the ivory envelope's own paper (sampled off intro.mp4) under the poster */
+  background: #e6dcd2 url('assets/intro/intro_sk.jpg') center / cover no-repeat;
+  cursor: pointer;
+  overflow: hidden;
+  outline: none;
+  touch-action: manipulation;
+}
+
+.intro-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  transition: transform 900ms var(--ease-soft);
+}
+.intro-screen.is-opening .intro-video {
+  transform: scale(1.06);
+}
+
+/* the prompt — type straight on the film, no plate behind it. The
+   envelope is IVORY (the 2026-10-05 film), so the ink is wine with an
+   ivory halo to lift it off the embossed paper. */
+.begin-button {
+  position: absolute;
+  left: 50%;
+  bottom: calc(11% + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 14px 18px;
+  text-align: center;
+  font-family: var(--font-caps);
+  font-size: clamp(0.84rem, 4.1vw, 1.02rem);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  color: var(--wine);
+  text-shadow:
+    0 0 1px rgba(255, 250, 243, 0.95),
+    0 0 8px rgba(255, 250, 243, 0.9),
+    0 0 18px rgba(255, 250, 243, 0.7);
+  transition: opacity 400ms var(--ease-soft);
+}
+.begin-button .begin-main {
+  display: inline-block;
+  animation: beginPulse 2400ms ease-in-out infinite;
+}
+.begin-button::after {
+  content: '';
+  display: block;
+  width: 64%;
+  height: 1px;
+  margin: 11px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold-deep), transparent);
+  opacity: 0.9;
+}
+
+.begin-button.is-loading { opacity: 0.55; }
+.begin-button.is-loading .begin-main { animation: none; }
+.begin-button.is-hidden { opacity: 0; pointer-events: none; }
+
+@keyframes beginPulse {
+  0%, 100% { opacity: 0.74; }
+  50%      { opacity: 1; }
+}
+
+.intro-screen.is-fading {
+  opacity: 0;
+  transition: opacity 500ms linear;
+}
+
+/* blush veil between envelope and garden — up over the envelope first,
+   the envelope removed behind it, then down onto the hero */
+.blush-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, #fffaf4 0%, #fbeee6 45%, #f3d9d0 100%);
+}
+.blush-veil.is-active { animation: veilPass 1700ms var(--ease-soft) forwards; }
+
+@keyframes veilPass {
+  0%   { opacity: 0; }
+  30%  { opacity: 1; }
+  48%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+
+/* ============================================================
+   SECTION 2 — HERO
+   ============================================================ */
+.hero-screen {
+  position: relative;
+  container-type: inline-size;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #f4dfd6;
+  isolation: isolate;
+}
+
+.hero-film {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* The boughs are full-canvas cut-outs (941x1672, real alpha), but their
+   ink is not the same size: the left one fills 593x453 from the top-left
+   corner, the right one 539x840 from the top-right, so at one shared scale
+   the right garlands hung twice as far. Each is scaled on its OWN so both
+   drop exactly --bough-drop, anchored to its corner:
+     width = drop x 941 / ink height  (453 left, 840 right)
+   pointer-events:none — mostly transparent, must not swallow a swipe. */
+.hero-screen { --bough-drop: 33cqw; }
+.hero-bough {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  height: auto;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-22%);
+  will-change: transform;
+}
+.hero-bough--left  { left: 0;  width: calc(var(--bough-drop) * 941 / 453); transform-origin: 8% 0; }
+.hero-bough--right { right: 0; width: calc(var(--bough-drop) * 941 / 840); transform-origin: 92% 0; }
+
+.hero-screen.is-animated .hero-bough {
+  animation:
+    boughDrop 1800ms var(--ease-out) 500ms forwards,
+    boughSwayL 7.5s ease-in-out 2300ms infinite;
+}
+.hero-screen.is-animated .hero-bough--right {
+  animation:
+    boughDrop 1800ms var(--ease-out) 700ms forwards,
+    boughSwayR 8.6s ease-in-out 2500ms infinite;
+}
+
+@keyframes boughDrop {
+  from { opacity: 0; transform: translateY(-22%); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes boughSwayL {
+  0%, 100% { opacity: 1; transform: rotate(0deg); }
+  50%      { opacity: 1; transform: rotate(1.1deg); }
+}
+@keyframes boughSwayR {
+  0%, 100% { opacity: 1; transform: rotate(0deg); }
+  50%      { opacity: 1; transform: rotate(-1deg); }
+}
+
+/* The names stand in the open sky between the boughs. Sized in cqw off
+   the hero's own width so the block keeps its place against the boughs,
+   which also scale with the width. */
+.hero-content {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  /* Shifted up into the clear sky so names and place stay clear of backdrop architecture on mobile */
+  top: 17cqw;
+  padding: 0 20cqw;
+  text-align: center;
+  color: var(--wine);
+}
+
+.hero-eyebrow {
+  font-family: var(--font-caps);
+  font-size: clamp(0.66rem, 3.1cqw, 0.9rem);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  color: var(--wine);
+  text-shadow: 0 0 10px rgba(255, 250, 243, 0.95), 0 0 2px rgba(255, 250, 243, 0.9);
+  opacity: 0;
+}
+
+.hero-names {
+  margin-top: 1.4cqw;
+  font-family: var(--font-name);
+  color: var(--name-ink);
+  line-height: 0.95;
+}
+.hn-line,
+.hn-amp {
+  display: block;
+  opacity: 0;
+  text-shadow:
+    0 0 18px rgba(255, 250, 243, 0.95),
+    0 0 6px rgba(255, 250, 243, 0.85);
+}
+.hn-line { font-size: 15.4cqw; line-height: 1.0; padding: 0 0.2em; }
+/* Centred by INK, not by advance: Anastasia's capitals swing far out
+   to the left while the words end on a short tail, so a box-centred
+   name sits right of the axis (measured with canvas actualBoundingBox:
+   Yashika +0.17em, Vidur +0.22em). `left` rather than a transform,
+   which the write-on animations own. Same offsets on the card below. */
+.hn-line--bride,
+.hn-line--groom,
+.inv-name--bride,
+.inv-name--groom { position: relative; left: 0; }
+.hn-amp {
+  /* Cormorant's italic ampersand, in gold: a script one between two
+     script names turns the three into one tangle */
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 8cqw;
+  line-height: 1;
+  margin: 0.2cqw 0;
+  color: var(--gold-deep);
+}
+
+.hero-place {
+  margin-top: 3cqw;
+  font-family: var(--font-caps);
+  font-size: clamp(0.78rem, 3.9cqw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--wine);
+  text-shadow: 0 0 10px rgba(255, 250, 243, 0.95), 0 0 2px rgba(255, 250, 243, 0.9);
+  opacity: 0;
+}
+
+/* the arrival — timed from the veil starting to lift */
+.hero-screen.is-animated .hero-eyebrow { animation: heroRise 1100ms var(--ease-out) 900ms forwards; }
+.hero-screen.is-animated .hn-line--groom { animation: heroName 1500ms var(--ease-out) 1150ms forwards; }
+.hero-screen.is-animated .hn-amp { animation: heroRise 1100ms var(--ease-out) 1650ms forwards; }
+.hero-screen.is-animated .hn-line--bride { animation: heroName 1500ms var(--ease-out) 1900ms forwards; }
+.hero-screen.is-animated .hero-place { animation: heroRise 1100ms var(--ease-out) 2550ms forwards; }
+
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes heroName {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); filter: blur(4px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* scroll cue — wine type on the mist the floor dissolves into (see
+   SEAMS); an ivory halo, no plate */
+.scroll-cue {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 900ms var(--ease-soft), transform 900ms var(--ease-out);
+}
+.hero-screen.is-cue .scroll-cue { opacity: 1; transform: translateX(-50%); }
+.scroll-cue-label {
+  font-family: var(--font-caps);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  color: var(--wine);
+  text-shadow: 0 0 8px rgba(255, 250, 243, 0.95), 0 0 2px rgba(255, 250, 243, 0.9);
+}
+.scroll-arrows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.scroll-arrows i {
+  display: block;
+  width: 13px;
+  height: 13px;
+  margin-top: -4px;
+  border-right: 2px solid var(--wine);
+  border-bottom: 2px solid var(--wine);
+  transform: rotate(45deg);
+  filter: drop-shadow(0 0 3px rgba(255, 250, 243, 0.95));
+  opacity: 0.25;
+  animation: cueArrow 1800ms ease-in-out infinite;
+}
+.scroll-arrows i:nth-child(2) { animation-delay: 200ms; }
+.scroll-arrows i:nth-child(3) { animation-delay: 400ms; }
+
+@keyframes cueArrow {
+  0%, 100% { opacity: 0.2; }
+  40%      { opacity: 1; }
+}
+
+
+/* ============================================================
+   SECTION 2B — OUR MOMENTS
+   ============================================================ */
+.moments-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: clamp(170px, 28svh, 250px);
+  padding-bottom: clamp(70px, 12svh, 95px);
+  padding-inline: 12px;
+  background: #fbefe7;
+  --seam-top: #ece3de;
+  --seam-bot: #ece3de;
+}
+
+.moments-film {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.moments-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.82;
+}
+
+/* Seamless blend into hero above and scratch section below */
+.moments-section::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4px;
+  z-index: 2;
+  height: calc(clamp(160px, 26svh, 230px) + 4px);
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--seam-top) 0%, transparent 52%),
+    linear-gradient(180deg, var(--seam-top) 0%, transparent 100%);
+}
+
+.moments-section::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  z-index: 2;
+  height: calc(clamp(80px, 14svh, 140px) + 4px);
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, var(--seam-bot) 0%, transparent 46%),
+    linear-gradient(0deg, var(--seam-bot) 0%, transparent 100%);
+}
+
+.moments-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.moments-section .section-heading {
+  margin-bottom: 24px;
+}
+
+.moments-section .section-heading .eyebrow {
+  display: block;
+  font-family: var(--font-caps);
+  font-size: clamp(0.7rem, 3.2cqw, 0.88rem);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  text-transform: uppercase;
+  color: var(--wine);
+  margin-bottom: 4px;
+}
+
+.moments-section .section-heading h2 {
+  font-family: var(--font-script);
+  font-size: clamp(44px, 13cqw, 64px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--name-ink);
+  margin: 0;
+  text-shadow: 0 0 14px rgba(255, 250, 243, 0.85);
+}
+
+.moments-section .section-heading .moments-sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(15px, 3.8cqw, 18px);
+  line-height: 1.35;
+  color: var(--wine);
+  margin: 6px 0 0;
+  letter-spacing: 0.02em;
+}
+
+.gallery {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 16px 0 20px;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+
+.gallery-track {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  will-change: transform;
+  transition: none !important;
+}
+
+.gallery .photo {
+  display: block;
+  box-sizing: border-box;
+  flex: 0 0 calc(100% - 24px);
+  width: calc(100% - 24px);
+  min-width: 0;
+  margin: 0 12px;
+  background: linear-gradient(135deg, #fdf8ee 0%, #f4e7d0 100%);
+  padding: 10px 10px 14px;
+  border: 1px solid rgba(184, 161, 128, 0.45);
+  box-shadow: 0 8px 24px rgba(71, 53, 31, 0.16), 0 2px 6px rgba(71, 53, 31, 0.08);
+  border-radius: 2px;
+  transform: rotate(var(--print-tilt, 0deg));
+  backface-visibility: hidden;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gallery .photo:hover {
+  transform: rotate(0deg) translateY(-3px) scale(1.01);
+  box-shadow: 0 12px 28px rgba(71, 53, 31, 0.22);
+}
+
+.gallery .photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1px solid rgba(128, 106, 79, 0.22);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.gallery .photo span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  padding: 8px 4px 2px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(12px, 3.2cqw, 14px);
+  color: #6a5342;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+.gallery-controls {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.gallery-controls button {
+  width: 80px;
+  height: 42px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gallery-controls button:hover {
+  opacity: 0.72;
+}
+
+.gallery-controls button:active {
+  transform: scale(0.92);
+}
+
+.gallery-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.gallery-controls button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.gallery-controls #prev img {
+  transform: scaleX(-1);
+}
+
+#photo-count {
+  font-family: var(--font-caps);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: #7a5f48;
+  min-width: 65px;
+  text-align: center;
+}
+
+/* Lightbox dialog */
+dialog#lightbox {
+  padding: 16px 16px 20px;
+  background: var(--paper, #f3eadd);
+  border: 1px solid var(--gold, #b8904f);
+  border-radius: 4px;
+  max-width: 90vw;
+  max-height: 90vh;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  margin: auto;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  color: var(--wine);
+}
+
+dialog#lightbox::backdrop {
+  background: rgba(24, 18, 14, 0.82);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+dialog#lightbox img {
+  display: block;
+  max-width: 82vw;
+  max-height: 70vh;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+dialog#lightbox p {
+  margin: 14px 0 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(18px, 4.4cqw, 22px);
+  color: var(--wine, #4a1525);
+  text-align: center;
+}
+
+#close-photo {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  background: var(--paper, #f3eadd);
+  border: 1px solid var(--gold, #b8904f);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--wine, #4a1525);
+  transition: transform 0.2s, background 0.2s;
+  z-index: 2;
+  padding: 0;
+}
+
+#close-photo:hover {
+  transform: scale(1.08);
+  background: #fffdf8;
+}
+
+
+/* ============================================================
+   SECTION 3 — SCRATCH THE DATE
+   ============================================================ */
+.scratch-section {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f8e7de;
+}
+
+.scratch-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url('assets/scratch/scratch_date_bg.webp') center / cover no-repeat;
+}
+
+.petal-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* the 941x1672 canvas every layer of this card is drawn on */
+.scratch-stage {
+  position: relative;
+  z-index: 2;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 941 / 1672;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 1000ms var(--ease-soft), transform 1200ms var(--ease-out);
+}
+.scratch-section.is-in .scratch-stage { opacity: 1; transform: none; }
+
+.scratch-heading {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 66.5%;
+  padding: 0 16px;
+  text-align: center;
+}
+.sh-eyebrow {
+  font-family: var(--font-script);
+  font-size: 13cqw;
+  line-height: 1.05;
+  color: var(--name-ink);
+  text-shadow: 0 0 14px rgba(255, 250, 243, 0.9);
+}
+.sh-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 2.4cqw 0 3cqw;
+}
+.sh-rule {
+  width: 16cqw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-deep));
+}
+.sh-rule:last-child { background: linear-gradient(90deg, var(--gold-deep), transparent); }
+.sh-diamond {
+  width: 6px;
+  height: 6px;
+  background: var(--gold-deep);
+  transform: rotate(45deg);
+}
+.sh-cta {
+  font-family: var(--font-caps);
+  font-size: clamp(0.66rem, 3.2cqw, 0.88rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  text-transform: uppercase;
+  color: var(--wine);
+  text-shadow: 0 0 10px rgba(255, 250, 243, 0.95);
+  transition: opacity 700ms var(--ease-soft);
+}
+.sh-cta.is-swapping { opacity: 0; }
+
+.scratch-frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(110, 26, 46, 0.18));
+}
+
+/* the oval window, 4px inside the frame's cream (see index.html) */
+.scratch-aperture {
+  position: absolute;
+  left: 10.1%;
+  top: 40.73%;
+  width: 80.13%;
+  height: 18.84%;
+  clip-path: ellipse(50% 50% at 50% 50%);
+}
+
+.scratch-reveal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--wine);
+  background: radial-gradient(ellipse at 50% 50%, #fffdf8 0%, #fbf3e6 70%, #f5e7d4 100%);
+}
+/* One face, one ink — Bodoni Moda, a high-contrast Didone, all in the
+   wine. The date is set big in the italic (its hairlines and ball
+   terminals are the flourish); the weekday and the year are its small
+   letterspaced roman either side, the weekday between two gold
+   hairlines. Lining figures by default. */
+.sd-weekday,
+.sd-date,
+.sd-year {
+  font-family: var(--font-date);
+  font-optical-sizing: auto;
+  font-variant-numeric: lining-nums;
+  color: var(--wine);
+  line-height: 1.05;
+}
+.sd-weekday {
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  font-size: 3.3cqw;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+}
+.sd-weekday::before,
+.sd-weekday::after {
+  content: '';
+  width: 7cqw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.sd-weekday::after { background: linear-gradient(90deg, var(--gold), transparent); }
+.sd-date {
+  margin: 1.4cqw 0 1.6cqw;
+  font-size: 8.4cqw;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.sd-year {
+  font-size: 3.4cqw;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+}
+.sd-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* the dates are struck once the foil is off */
+.scratch-reveal > p { transform: scale(0.98); transition: transform 900ms var(--ease-out); }
+.scratch-aperture.is-revealed .scratch-reveal > p { transform: none; }
+
+.scratch-canvas,
+.sand-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scratch-canvas {
+  z-index: 2;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+}
+.sand-canvas { z-index: 3; pointer-events: none; }
+
+/* a sheen crossing the foil so it reads as something to touch */
+.scratch-glint {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 500ms;
+}
+.scratch-glint::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  width: 30%;
+  left: -40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 248, 230, 0.55), transparent);
+  transform: skewX(-18deg);
+  animation: glint 3600ms ease-in-out 1200ms infinite;
+}
+.scratch-aperture.is-scratching .scratch-glint,
+.scratch-aperture.is-revealed .scratch-glint { opacity: 0; }
+
+@keyframes glint {
+  0%   { left: -40%; }
+  55%  { left: 120%; }
+  100% { left: 120%; }
+}
+
+.scratch-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-family: var(--font-caps);
+  font-size: 3.9cqw;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  text-transform: uppercase;
+  /* struck INTO the foil: the envelope's wine, with a light lip under
+     each letter — white on the pale rose-gold all but vanished */
+  color: #5e1427;
+  text-shadow:
+    0 1px 0 rgba(255, 240, 214, 0.75),
+    0 0 10px rgba(255, 238, 210, 0.55);
+  animation: beginPulse 2400ms ease-in-out infinite;
+}
+
+.scratch-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255, 246, 222, 0.7) 0%, rgba(255, 236, 200, 0) 70%);
+  transition: opacity 250ms;
+}
+.scratch-glow.is-active { opacity: 1; }
+
+/* note + plate, below the frame's lower rim (frame ends at 64.4%) */
+.scratch-after {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 67%;
+  display: grid;
+  place-items: center;
+  padding: 0 16px;
+}
+/* the cue and the plate share one cell */
+.scratch-after > * { grid-area: 1 / 1; }
+.scratch-after .sh-cta {
+  text-align: center;
+  white-space: nowrap;
+  font-size: clamp(0.68rem, 3.3cqw, 0.88rem);
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  text-shadow:
+    0 0 2px rgba(255, 250, 243, 0.95),
+    0 0 10px rgba(255, 250, 243, 0.95),
+    0 0 22px rgba(255, 250, 243, 0.8);
+}
+.scratch-after .sh-cta::before,
+.scratch-after .sh-cta::after {
+  content: '';
+  display: block;
+  width: 9cqw;
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, var(--gold-deep), transparent);
+}
+.scratch-after .sh-cta::before { margin-bottom: 2.6cqw; }
+.scratch-after .sh-cta::after { margin-top: 2.6cqw; }
+.sh-cta.is-swapping { pointer-events: none; }
+
+/* A foil-stamped plate: chamfered (cut, never rounded), in the rose-gold
+   of the scratch foil, an engraved rule struck inside it. */
+.date-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: min(78cqw, 330px);
+  padding: 17px 30px;
+  opacity: 0;
+  visibility: hidden;
+  touch-action: manipulation;
+}
+/* it pops — a quick overshoot up from a little below its size — then
+   breathes, and a sheen crosses the plate every few seconds */
+.date-cta.is-in {
+  visibility: visible;
+  animation:
+    ctaPop 900ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+    ctaBreathe 2800ms ease-in-out 1400ms infinite;
+}
+@keyframes ctaPop {
+  0%   { opacity: 0; transform: translateY(14px) scale(0.72); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ctaBreathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.045); }
+}
+.dc-plate {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, #7a1f38 0%, #9b3150 45%, #7a1f38 100%);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
+  filter: drop-shadow(0 6px 12px rgba(80, 14, 32, 0.3));
+}
+.dc-plate::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -45%;
+  width: 34%;
+  background: linear-gradient(100deg, transparent, rgba(255, 238, 204, 0.5), transparent);
+  transform: skewX(-20deg);
+}
+.date-cta.is-in .dc-plate::before { animation: ctaSheen 3400ms ease-in-out 900ms infinite; }
+@keyframes ctaSheen {
+  0%   { left: -45%; }
+  40%  { left: 120%; }
+  100% { left: 120%; }
+}
+.dc-plate::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+  box-shadow: inset 0 0 0 1px rgba(231, 207, 156, 0.85);
+  background:
+    linear-gradient(90deg, rgba(231, 207, 156, 0.85), rgba(231, 207, 156, 0.85)) top / 100% 1px no-repeat,
+    linear-gradient(90deg, rgba(231, 207, 156, 0.85), rgba(231, 207, 156, 0.85)) bottom / 100% 1px no-repeat;
+}
+.dc-inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.dc-label {
+  font-family: var(--font-caps);
+  font-size: clamp(0.78rem, 3.8cqw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  text-transform: uppercase;
+  color: #f6e4bd;
+  white-space: nowrap;
+}
+.dc-ornament {
+  width: 5px;
+  height: 5px;
+  background: var(--gold-light);
+  transform: rotate(45deg);
+}
+
+/* THE WAY ON, HELD SHUT — added by script.js only, so a page whose
+   script never ran is simply the whole invitation */
+body.is-sealed .invite-screen { display: none; }
+
+
+/* ============================================================
+   SECTION 4 — THE INVITATION
+   ============================================================ */
+.invite-screen {
+  position: relative;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 3.5svh, 34px) 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--paper) url('assets/invite/invite_bg.webp') center / cover no-repeat;
+}
+
+.inv-card {
+  position: relative;
+  container-type: inline-size;
+  /* the PNG carries ~5% clear margin and a pink under-sheet each side,
+     so 110% of the column puts the ivory leaf at ~88% of the screen;
+     the under-sheet's outer edge just meets the screen edge */
+  width: min(110%, calc((100svh - 40px) * 0.6671));
+  min-width: min(100%, 300px);
+  aspect-ratio: 1024 / 1535;
+  margin: auto 0;
+  filter: drop-shadow(0 10px 22px rgba(110, 26, 46, 0.16));
+}
+.inv-card__paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* the inner gold rule runs 14.6%-86.1% across and 9.8%-86.5% down
+   (measured off invite_card.webp); the text is held inside it, clear of
+   the corner sprigs and of the bottom rule */
+.invite-content {
+  position: absolute;
+  left: 17.2%;
+  right: 16.4%;
+  top: 11%;
+  bottom: 15.4%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.invite-content > * { flex-shrink: 0; }
+
+/* lord_Ganesha.webp is 1254 square with its ink at x 273-980, y 162-1025.
+   Sized by the INK (9cqi wide): the image is 1254/707 of that, and
+   negative margins trim the empty rows above and below the drawing. */
+.inv-mark {
+  width: 12.4cqi;
+  height: auto;
+  margin: -1.6cqi 0 calc(1.1cqi - 2.2cqi);
+}
+
+.inv-sacred {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 2.78cqi;
+  line-height: 1.32;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+/* The blessing is ONE block, as on the printed card: the head and each
+   grandparents' line set alike, every couple on its own single line
+   (nowrap — a couple split across two lines read as a ragged list),
+   held tight so the four lines read together. */
+.inv-sacred + .inv-sacred { margin-top: 0.45cqi; }
+.inv-blessing-head,
+.inv-blessing {
+  margin-top: 2.5cqi;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 2.68cqi;
+  line-height: 1.36;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+.inv-blessing-head { margin-top: 2.5cqi; }
+.inv-blessing--amp {
+  font-size: 2.4cqi;
+  line-height: 1.2;
+  color: var(--gold-deep);
+}
+
+/* three lines, broken where the card breaks them (the <br>) */
+.inv-request {
+  margin-top: 1.8cqi;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 3.12cqi;
+  line-height: 1.32;
+  white-space: nowrap;
+  color: var(--olive);
+}
+
+.inv-name {
+  font-family: var(--font-name);
+  font-size: 8.6cqi;
+  line-height: 1.06;
+  color: var(--name-ink);
+  padding: 0 0.12em;
+  white-space: nowrap;
+}
+.inv-name--groom { margin-top: 1.8cqi; }
+
+.inv-parents {
+  margin-top: 1.1cqi;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 2.32cqi;
+  line-height: 1.38;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+.inv-relation {
+  display: inline-block;
+  margin-bottom: 0.35cqi;
+  font-size: 2.65cqi;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  color: var(--wine);
+}
+
+.inv-amp {
+  margin: 1.5cqi 0 0.4cqi;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 4.1cqi;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--gold-deep);
+}
+
+/* ── the reveal, staged down the leaf ──
+   ONE motion for every line, so nothing on the card jumps: the leaf
+   settles first, then each line breathes up out of a soft blur, top to
+   bottom, on a long ease. No letter-spacing tracks (a line that widens
+   re-wraps mid-animation and snaps), no letter splits, no rotation —
+   only the names are written on, slowly, as the hero's are.
+   Hidden only under .js-gate, which the script adds — script-off is
+   simply the whole card. */
+.invite-screen.js-gate .inv-card { opacity: 0; transform: translateY(26px) scale(0.985); }
+.invite-screen.js-gate .invite-content > *,
+.invite-screen.js-gate .inv-word { opacity: 0; }
+.invite-screen.js-gate .inv-request { opacity: 1; }
+
+.invite-screen.is-revealed .inv-card {
+  animation: invLeaf 1600ms var(--ease-out) forwards;
+}
+.invite-screen.is-revealed .invite-content > * {
+  animation: invRise 1500ms var(--ease-out) var(--d, 0ms) forwards;
+}
+.invite-screen.is-revealed .inv-request { animation: none; }
+.invite-screen.is-revealed .inv-word {
+  animation: invRise 1300ms var(--ease-out) calc(var(--d, 0ms) + var(--wi) * 70ms) forwards;
+}
+.inv-word { display: inline-block; }
+
+/* children, in order: mark, sacred x2, invite head, request,
+   groom, groom's parents, With, bride, bride's parents */
+.invite-content > :nth-child(1)  { --d: 450ms; }
+.invite-content > :nth-child(2)  { --d: 800ms; }
+.invite-content > :nth-child(3)  { --d: 980ms; }
+.invite-content > :nth-child(4)  { --d: 1250ms; }
+.invite-content > :nth-child(5)  { --d: 1650ms; }
+.invite-content > :nth-child(6)  { --d: 2600ms; }
+.invite-content > :nth-child(7)  { --d: 3400ms; }
+.invite-content > :nth-child(8)  { --d: 3800ms; }
+.invite-content > :nth-child(9)  { --d: 4200ms; }
+.invite-content > :nth-child(10) { --d: 5000ms; }
+
+.invite-screen.is-revealed .inv-mark { animation-name: invMark; animation-duration: 1800ms; }
+.invite-screen.is-revealed .inv-amp  { animation-name: invAmp; animation-duration: 1400ms; }
+
+@keyframes invLeaf {
+  to { opacity: 1; transform: none; }
+}
+@keyframes invRise {
+  from { opacity: 0; transform: translateY(14px); filter: blur(5px); }
+  60%  { filter: blur(0); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes invMark {
+  from { opacity: 0; transform: scale(0.9); filter: blur(5px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes invAmp {
+  from { opacity: 0; transform: scale(0.8); filter: blur(4px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* ============================================================
+   SECTION 5 — THE CELEBRATIONS
+   Two decorated event cards per page, each with a small emblem icon
+   and a function-specific bride & groom Mughal-arch portrait.
+   ============================================================ */
+.events {
+  position: relative;
+  container-type: inline-size;
+  background: var(--paper) url('assets/invite/invite_bg.webp') center / cover repeat-y;
+  color: var(--wine);
+}
+.events::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: clamp(48px, 7svh, 80px);
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(0deg, #fcf1e5 0%, rgba(252, 241, 229, 0) 100%);
+}
+
+/* THE WAY ON stays shut for these too */
+body.is-sealed .meet-couple-screen,
+body.is-sealed .our-story-screen,
+body.is-sealed .events,
+body.is-sealed .site-footer { display: none; }
+
+/* ============================================================
+   SECTION 4B — MEET THE COUPLE
+   ============================================================ */
+.meet-couple-screen,
+.our-story-screen {
+  position: relative;
+  container-type: inline-size;
+  padding: 10px 12px 16px;
+  background: var(--paper) url('assets/invite/invite_bg.webp') center / cover no-repeat;
+  color: var(--wine);
+}
+.meet-couple-screen::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2px;
+  height: clamp(50px, 8svh, 90px);
+  pointer-events: none;
+  background: linear-gradient(180deg, #ecd5c4 0%, rgba(236, 213, 196, 0) 100%);
+}
+
+.mc-frame,
+.os-frame {
+  position: relative;
+  z-index: 1;
+  padding: 18px 10px 16px;
+  background: rgba(255, 250, 243, 0.92);
+  border: 1px solid rgba(184, 144, 79, 0.55);
+  box-shadow:
+    0 10px 28px rgba(110, 26, 46, 0.1),
+    inset 0 0 0 3px rgba(255, 250, 243, 0.88),
+    inset 0 0 0 4px rgba(184, 144, 79, 0.22);
+}
+
+.mc-header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.mc-pill {
+  display: inline-block;
+  padding: 4px 18px;
+  border-radius: 999px;
+  background: #e1ebdd;
+  font-family: var(--font-caps);
+  font-size: clamp(0.68rem, 2.7cqw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  color: #263929;
+}
+
+.mc-rings {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--gold);
+}
+.mc-rings-rule {
+  width: 58px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 144, 79, 0.7));
+}
+.mc-rings-rule:last-child {
+  background: linear-gradient(90deg, rgba(184, 144, 79, 0.7), transparent);
+}
+
+.mc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.mc-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 11px 8px 13px;
+  border-radius: 14px;
+  min-width: 0;
+}
+.mc-col--groom {
+  background: #eaf1e6;
+  border: 1px solid rgba(140, 168, 134, 0.45);
+}
+.mc-col--bride {
+  background: #fbe8eb;
+  border: 1px solid rgba(220, 165, 175, 0.5);
+}
+
+.mc-photo-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: 92%;
+  aspect-ratio: 4 / 4.5;
+  border-radius: 11px;
+  border: 3.5px solid #ffffff;
+  box-shadow: 0 5px 14px rgba(70, 35, 35, 0.14);
+  background: #f5efe6;
+}
+.mc-photo-wrap--groom { transform: rotate(-1.2deg); }
+.mc-photo-wrap--bride { transform: rotate(1.2deg); }
+
+.mc-photo-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.mc-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mc-photo--groom {
+  object-position: center 8%;
+}
+.mc-photo--bride {
+  object-position: center 22%;
+}
+
+.mc-sticker {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.15));
+}
+.mc-sticker--shades {
+  top: -9px;
+  left: -8px;
+  transform: rotate(-14deg);
+}
+.mc-sticker--jhumka {
+  top: -10px;
+  right: -7px;
+  transform: rotate(10deg);
+}
+
+.mc-name {
+  margin: 10px 0 3px;
+  font-family: var(--font-date);
+  font-weight: 700;
+  font-size: clamp(1.22rem, 5cqw, 1.48rem);
+  line-height: 1.08;
+}
+.mc-name--groom { color: #223525; }
+.mc-name--bride { color: #5b152a; }
+
+.mc-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: var(--font-caps);
+  font-size: clamp(0.56rem, 2.2cqw, 0.64rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.mc-role--groom {
+  background: #d6e4d2;
+  color: #243827;
+}
+.mc-role--bride {
+  background: #f6d5da;
+  color: #63182e;
+}
+
+.mc-bio {
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(0.75rem, 2.65cqw, 0.84rem);
+  line-height: 1.36;
+  color: #2e2926;
+}
+
+/* ============================================================
+   SECTION 4C — OUR STORY
+   ============================================================ */
+.os-frame {
+  text-align: center;
+  padding: clamp(18px, 3svh, 28px) 16px;
+}
+
+.os-title {
+  margin-top: 6px;
+  font-family: var(--font-date);
+  font-weight: 700;
+  font-size: clamp(1.65rem, 6.8cqw, 2.15rem);
+  letter-spacing: 0.05em;
+  line-height: 1.08;
+  color: #253628;
+}
+
+.os-clocks {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.os-subhead {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 5px 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e7efe2 0%, #e7efe2 48%, #fae3e6 52%, #fae3e6 100%);
+  font-family: var(--font-date);
+  font-weight: 700;
+  font-size: clamp(0.86rem, 3.4cqw, 1rem);
+  letter-spacing: 0.06em;
+  color: #2c2825;
+}
+
+.os-tagline {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #edeae0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(0.78rem, 2.95cqw, 0.88rem);
+  color: #3a342e;
+}
+
+.os-photo-wrap {
+  width: min(74%, 260px);
+  aspect-ratio: 4 / 3.9;
+  margin: 12px auto 12px;
+  border-radius: 13px;
+  border: 4px solid #ffffff;
+  outline: 1.5px solid rgba(184, 144, 79, 0.55);
+  box-shadow: 0 8px 20px rgba(110, 26, 46, 0.14);
+  overflow: hidden;
+  background: #f5efe6;
+}
+
+.os-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  display: block;
+}
+
+.os-story-copy {
+  max-width: 34ch;
+  margin: 0 auto;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(0.86rem, 3.25cqw, 0.96rem);
+  line-height: 1.44;
+  color: #2f2926;
+  text-wrap: balance;
+}
+
+.os-heart-div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px auto;
+  width: min(64%, 210px);
+}
+.os-heart-div span {
+  flex: 1 1 auto;
+  height: 1px;
+  background: rgba(184, 144, 79, 0.55);
+}
+.os-heart-div i {
+  font-style: normal;
+  font-size: 0.78rem;
+  color: var(--gold-deep);
+}
+
+.ev-page {
+  position: relative;
+  z-index: 2;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(10px, 1.6svh, 14px);
+  padding: clamp(14px, 2.2svh, 22px) 14px;
+}
+
+.ev-toran {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto -4px;
+  opacity: 0.92;
+  pointer-events: none;
+}
+.ev-toran svg {
+  width: 100%;
+  height: 28px;
+  display: block;
+}
+
+.ev-page-head {
+  text-align: center;
+  margin-bottom: 1px;
+}
+
+.ev-page-eyebrow {
+  display: block;
+  font-family: var(--font-caps);
+  font-size: clamp(0.68rem, 2.7cqw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.ev-page-day {
+  margin-top: 2px;
+  font-family: var(--font-date);
+  font-style: italic;
+  font-size: clamp(0.98rem, 4cqw, 1.16rem);
+  font-weight: 500;
+  color: var(--wine);
+  text-shadow: 0 0 8px rgba(255, 250, 243, 0.9);
+}
+
+.ev-group-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 1px 0 -2px;
+}
+
+.ev-group-rule {
+  flex: 1 1 auto;
+  max-width: 68px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.ev-group-rule:last-child {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.ev-group-diamond {
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.ev-group-label {
+  font-family: var(--font-caps);
+  font-size: clamp(0.7rem, 2.8cqw, 0.82rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.ev-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(78px, 21cqw, 94px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: clamp(12px, 1.8svh, 16px) 13px;
+  background: rgba(255, 250, 243, 0.94);
+  border: 1px solid rgba(184, 144, 79, 0.52);
+  box-shadow:
+    0 10px 24px rgba(110, 26, 46, 0.1),
+    inset 0 0 0 3px rgba(255, 250, 243, 0.9),
+    inset 0 0 0 4px rgba(184, 144, 79, 0.22);
+}
+
+.ev-card--flip {
+  grid-template-columns: minmax(0, 1fr) clamp(78px, 21cqw, 94px);
+}
+.ev-card--flip .ev-portrait {
+  order: 2;
+}
+.ev-card--flip .ev-body {
+  order: 1;
+}
+
+/* delicate gold corner filigree */
+.ev-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0.78;
+}
+.ev-corner--tl { top: 5px; left: 5px; border-width: 1.5px 0 0 1.5px; }
+.ev-corner--tr { top: 5px; right: 5px; border-width: 1.5px 1.5px 0 0; }
+.ev-corner--bl { bottom: 5px; left: 5px; border-width: 0 0 1.5px 1.5px; }
+.ev-corner--br { bottom: 5px; right: 5px; border-width: 0 1.5px 1.5px 0; }
+
+/* Mughal-arched gold-framed bride & groom vignette */
+.ev-portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  border-radius: 999px 999px 8px 8px;
+  border: 1.5px solid rgba(184, 144, 79, 0.75);
+  background: #fdf6ec;
+  box-shadow:
+    0 4px 12px rgba(110, 26, 46, 0.12),
+    inset 0 0 0 2px rgba(255, 250, 243, 0.75);
+}
+
+.ev-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+/* crop cleanly onto the couple inside the full 9:16 artworks */
+.ev-photo--sangeet {
+  object-position: 47% 37%;
+  transform: scale(1.9);
+  transform-origin: 47% 37%;
+}
+.ev-photo--phere {
+  object-position: 73% 65%;
+  transform: scale(2.25);
+  transform-origin: 73% 65%;
+}
+
+.ev-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-width: 0;
+}
+
+.ev-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+}
+
+.ev-icon {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(184, 144, 79, 0.65);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf9 0%, #f8eadc 100%);
+  color: var(--wine);
+}
+.ev-icon svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+.ev-title {
+  margin: 0;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 5.2cqw, 1.56rem);
+  line-height: 1.12;
+  color: var(--name-ink);
+}
+
+.ev-title--caps {
+  font-family: var(--font-caps);
+  font-weight: 600;
+  font-size: clamp(0.95rem, 3.8cqw, 1.12rem);
+  letter-spacing: 0.1em;
+  padding: 2px 0;
+}
+
+.ev-sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 0.64em;
+  color: var(--olive);
+  vertical-align: middle;
+}
+
+.ev-tagline {
+  margin-top: 3px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(0.79rem, 2.95cqw, 0.88rem);
+  line-height: 1.28;
+  color: var(--olive);
+}
+
+.ev-desc {
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(0.8rem, 3cqw, 0.89rem);
+  line-height: 1.28;
+  color: var(--olive);
+}
+
+.ev-meta {
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(184, 144, 79, 0.3);
+  width: 100%;
+}
+
+.ev-when {
+  font-family: var(--font-caps);
+  font-size: clamp(0.64rem, 2.45cqw, 0.74rem);
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.ev-note {
+  margin-top: 2px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(0.8rem, 3cqw, 0.88rem);
+  color: var(--wine);
+}
+
+.ev-loc {
+  margin-top: 3px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(0.82rem, 3.1cqw, 0.92rem);
+  line-height: 1.25;
+  color: var(--wine);
+}
+
+.ev-map {
+  display: inline-block;
+  margin-top: 4px;
+  padding-bottom: 1px;
+  font-family: var(--font-caps);
+  font-size: clamp(0.58rem, 2.2cqw, 0.66rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gold-deep);
+  border-bottom: 1px solid rgba(138, 100, 49, 0.55);
+  touch-action: manipulation;
+}
+
+/* subtle scroll arrival */
+.events.js-ev .ev-card {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 700ms var(--ease-out), transform 800ms var(--ease-out);
+}
+.events.js-ev .ev-card.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* ============================================================
+   SECTION 6 — WITH WARM REGARDS  ·  SECTION 7 — THE COUNTDOWN
+   Two watercolour papers. Each film is cover-fit into a box ONE SCREEN
+   tall at the top of its section, so where the painting lands is known
+   in CSS on any phone:
+     --fh    the painting's drawn height = max(175cqw, 100svh)  (4:7 film)
+     --fw    its drawn width             = --fh x 4/7
+     --ftop  the painting's top          = (100svh - --fh) / 2
+   and the type is placed and sized in THOSE units, against the clear
+   paper measured off the posters (strong-edge mask, % of the film):
+     blessing   sprig left to x21% (y16-40), sprig right from x77% (y44-64),
+                swing branch + swing to x34% (y60-88): an open centre
+                column x23-77% from the top down to y59%
+     countdown  lamp + sprig left to x32% (y4-28), x21% (y28-48);
+                right wash from x84-94% (y4-36): one centred line needs
+                y >= 28%, within x22-78%
+   Edge colours sampled off the posters (centre 80%, 8 rows):
+     blessing     top #f7eae4  bottom #fcf2ea
+     countdown    top #fcf1e5 (unlit) / #d1b8b4 (lit)  bottom #f0d6c4 (lit)
+   ============================================================ */
+.bl-screen,
+.cd-screen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  text-align: center;
+}
+.bl-screen,
+.cd-screen {
+  --fh: max(175cqw, 100svh);
+  --fw: calc(var(--fh) * 0.5714);
+  --ftop: calc((100svh - var(--fh)) / 2);
+}
+.bl-screen { background: #fbefe7; }
+.cd-screen { background: #f3dfd0; }
+
+body.is-sealed .bl-screen,
+body.is-sealed .cd-screen,
+body.is-sealed .wishes-screen { display: none; }
+
+.bl-film,
+.cd-film {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100svh;
+  z-index: 0;
+}
+.bl-bg,
+.cd-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* the wedding card ends in midnight: it dissolves down into the paper
+   (two stacked ramps of one colour, run past the edge — see SEAMS) */
+.bl-screen::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4px;
+  z-index: 1;
+  height: calc(clamp(90px, 14svh, 150px) + 4px);
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(21, 29, 61) 0%, rgba(21, 29, 61, 0) 46%),
+    linear-gradient(180deg, rgb(21, 29, 61) 0%, rgba(21, 29, 61, 0) 100%);
+}
+/* the wedding card dissolves down into the countdown paper */
+.cd-screen::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2px;
+  z-index: 1;
+  height: clamp(42px, 7.5svh, 60px);
+  pointer-events: none;
+  background:
+    linear-gradient(180deg,
+      rgb(13, 20, 45) 0%,
+      rgba(13, 20, 45, 0.78) 30%,
+      rgba(13, 20, 45, 0.28) 65%,
+      rgba(13, 20, 45, 0) 100%);
+}
+
+/* ── with warm regards ──
+   Set like the family's printed closing card: the two headings in a
+   bold italic serif (each on ONE line), the families in italic caps, a
+   rule, then the special invitation. The block runs film y~13-61%
+   (centre 37%), five family lines one under another; its last line ends above
+   the swing's branch (ink to x23% at y61-64%, x33% from y64%), and no
+   line is wider than 52% of the painting (x24-76%), so nothing crosses
+   a sprig, the branch or the swing on any phone. */
+.bl-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  color: var(--wine);
+}
+.bl-main {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--ftop) + var(--fh) * 0.37);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.bl-head {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 600;
+  font-size: calc(var(--fw) * 0.07);
+  line-height: 1.12;
+  white-space: nowrap;
+  color: var(--name-ink);
+  text-shadow: 0 0 10px rgba(255, 250, 243, 0.95);
+}
+.bl-head--second { margin-top: 0; font-size: calc(var(--fw) * 0.062); }
+/* one family per line, set like the couples' names below (client,
+   2026-10-08: the small caps read pale, and the page had dead space) */
+.bl-families {
+  margin-top: calc(var(--fw) * 0.035);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: calc(var(--fw) * 0.052);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--olive);
+  text-shadow: 0 0 8px rgba(255, 250, 243, 0.95);
+}
+.bl-families + .bl-families { margin-top: 0; }
+.bl-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--fw) * 0.026);
+  padding: calc(var(--fh) * 0.028) 0;
+}
+.bl-rule {
+  width: calc(var(--fw) * 0.15);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.bl-rule:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
+.bl-diamond {
+  width: calc(var(--fw) * 0.016);
+  height: calc(var(--fw) * 0.016);
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.bl-name {
+  margin-top: calc(var(--fw) * 0.004);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 600;
+  font-size: calc(var(--fw) * 0.054);
+  line-height: 1.35;
+  white-space: nowrap;
+  color: var(--olive);
+  text-shadow: 0 0 8px rgba(255, 250, 243, 0.95);
+}
+.bl-head--second + .bl-name { margin-top: calc(var(--fw) * 0.045); }
+.bl-name + .bl-name { margin-top: calc(var(--fw) * 0.012); }
+
+/* ── the countdown ──
+   Heading, clock and calendar button from just below the lamp (film
+   y28.5%, see the top of this block); the couple's sign-off at the
+   foot, narrow enough to stand beside the music and menu marks. On
+   a short phone the page grows rather than letting them meet: the
+   painting's box stays one screen tall and the paper runs on below. */
+.cd-content {
+  position: relative;
+  z-index: 2;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--ftop) + var(--fh) * 0.285) 0 clamp(40px, 6svh, 60px);
+  color: var(--wine);
+}
+.cd-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* the same bold italic serif as the warm-regards headings, one line,
+   no wider than 54% of the painting (clear of the lamp's sprig) */
+.cd-head {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 600;
+  font-size: calc(var(--fw) * 0.068);
+  line-height: 1.12;
+  white-space: nowrap;
+  color: var(--name-ink);
+  text-shadow: 0 0 12px rgba(255, 250, 243, 0.95);
+}
+/* below the painting's box (a short phone only) the paper runs on in
+   the section's own colour, the film fading into it */
+.cd-film::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 48px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(243, 223, 208, 0), #f3dfd0);
+}
+
+/* the garland: the full width, the doves at its ends. Each cell is laid
+   over its pendant's cream interior (x/y/w/h in % of the art); the
+   number sits a little above the middle, where the pendant is widest. */
+.cd-garland {
+  position: relative;
+  width: 100cqw;
+  margin-top: clamp(14px, 2.6svh, 26px);
+  /* room under the drops for the unit names */
+  margin-bottom: 7cqw;
+  aspect-ratio: 2120 / 742;
+}
+.cd-garland__art,
+.cd-dove {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cd-garland__art { filter: drop-shadow(0 4px 8px rgba(110, 26, 46, 0.12)); }
+/* each dove is a full-canvas layer, so it pivots on its own beak (the
+   point that holds the ribbon) and the bow never parts from it: a slow
+   bob, the two out of step */
+.cd-dove { filter: drop-shadow(0 4px 6px rgba(110, 26, 46, 0.14)); }
+.cd-dove--l { transform-origin: 15.7% 21.4%; animation: cdDoveL 3400ms ease-in-out infinite; }
+.cd-dove--r { transform-origin: 84.5% 21%;   animation: cdDoveR 3900ms ease-in-out -1200ms infinite; }
+@keyframes cdDoveL {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  30%      { transform: rotate(-3.2deg) translateY(-0.6%); }
+  62%      { transform: rotate(1.6deg) translateY(0.5%); }
+}
+@keyframes cdDoveR {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  34%      { transform: rotate(3deg) translateY(-0.6%); }
+  66%      { transform: rotate(-1.5deg) translateY(0.5%); }
+}
+.cd-cell {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.cd-cell--1 { left: 19.6%; top: 39.6%; width: 11.6%; height: 39.4%; }
+.cd-cell--2 { left: 34.5%; top: 44.6%; width: 11.9%; height: 39.6%; }
+.cd-cell--3 { left: 52.1%; top: 45.1%; width: 12.1%; height: 39.4%; }
+.cd-cell--4 { left: 68.7%; top: 39.6%; width: 11.7%; height: 39%; }
+/* only the number inside the pendant (the client's ask) */
+.cd-num {
+  font-family: var(--font-date);
+  font-weight: 500;
+  font-size: 7.6cqw;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--wine);
+}
+/* the unit names hang OUTSIDE, under each pendant's crystal drop
+   (the drops end ~16% of the art below the cells) */
+.cd-lbl {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6.4cqw);
+  transform: translateX(-50%);
+  font-family: var(--font-caps);
+  font-weight: 600;
+  font-size: 2.6cqw;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--wine);
+  text-shadow: 0 0 6px rgba(255, 250, 243, 0.95);
+}
+.cd-done {
+  margin-top: 3cqw;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 7cqw;
+  color: var(--name-ink);
+}
+
+/* Add to Google Calendar: a wine plate with a gold rule struck inside
+   it — square cut, as every edge on this site */
+.cd-cal {
+  position: relative;
+  display: inline-block;
+  margin-top: clamp(18px, 4.2svh, 38px);
+  padding: 3.4cqw 5.4cqw;
+  font-family: var(--font-caps);
+  font-size: 3cqw;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #fbecd6;
+  background: linear-gradient(180deg, #7e1f38 0%, var(--wine) 55%, var(--wine-deep) 100%);
+  box-shadow: 0 6px 16px rgba(76, 15, 31, 0.28);
+  touch-action: manipulation;
+  overflow: hidden;
+}
+.cd-cal::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(231, 207, 156, 0.75);
+  pointer-events: none;
+}
+/* a sheen crosses it now and then, so it reads as something to press */
+.cd-cal::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 26%;
+  background: linear-gradient(100deg, transparent, rgba(255, 236, 200, 0.32), transparent);
+  transform: skewX(-18deg);
+  animation: cdSheen 5200ms var(--ease-soft) 2000ms infinite;
+  pointer-events: none;
+}
+@keyframes cdSheen {
+  0%   { left: -40%; }
+  32%  { left: 130%; }
+  100% { left: 130%; }
+}
+.cd-cal:active { transform: translateY(1px); box-shadow: 0 3px 8px rgba(76, 15, 31, 0.3); }
+.cd-cal:focus-visible { outline: 1px solid var(--gold-deep); outline-offset: 3px; }
+
+/* the sign-off at the very end of the countdown: the couple's names in
+   their own hand (Anastasia, as in the hero and on the card), a gold
+   ampersand, the date between rules */
+.cp-sign {
+  margin-top: clamp(28px, 5svh, 48px);
+  padding-top: clamp(16px, 3svh, 28px);
+  padding-bottom: clamp(12px, 2svh, 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cp-couple {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2.4cqw;
+  white-space: nowrap;
+}
+.cp-couple__n {
+  font-family: var(--font-name);
+  font-size: 9.4cqw;
+  line-height: 1.25;
+  color: var(--name-ink);
+  text-shadow: 0 0 12px rgba(255, 250, 243, 0.95);
+}
+.cp-couple__amp {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 5.8cqw;
+  /* Anastasia's final swash runs right of its box — held off it */
+  margin: 0 0.6cqw 0 2.4cqw;
+  color: var(--gold-deep);
+}
+.cp-sign-date {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  margin-top: 0.6cqw;
+  font-family: var(--font-date);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 4.3cqw;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+  color: var(--wine);
+  text-shadow: 0 0 8px rgba(255, 250, 243, 0.95);
+}
+.cp-sign-rule {
+  width: 5cqw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.cp-sign-rule:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
+/* the YV monogram (800x553, ink 14-787 x 13-540): gold, under the date,
+   with a soft ivory lift so it holds on the warmed paper */
+.cp-mark {
+  width: 18cqw;
+  height: auto;
+  margin-top: clamp(10px, 2.2svh, 20px);
+  filter:
+    drop-shadow(0 0 6px rgba(255, 250, 243, 0.85))
+    drop-shadow(0 2px 4px rgba(110, 26, 46, 0.18));
+}
+
+/* ── their arrival ── (hidden states only under .js-cl, set by script.js;
+   .is-in once, the first time a section is well into view) */
+.js-cl .bl-head,
+.js-cl .cp-couple__n,
+.js-cl .cp-couple__amp,
+.js-cl .cp-mark { opacity: 0; transform: translateY(12px); filter: blur(3px); }
+.js-cl .cd-head { opacity: 0; transform: translateY(12px); filter: blur(3px); }
+.js-cl .bl-families .ev-c { opacity: 0; }
+.js-cl .bl-rule { transform: scaleX(0); transform-origin: 100% 50%; }
+.js-cl .bl-rule:last-child { transform-origin: 0 50%; }
+.js-cl .bl-diamond { opacity: 0; }
+.js-cl .bl-name,
+.js-cl .cp-sign-date,
+.js-cl .cd-cal { opacity: 0; transform: translateY(12px); }
+/* the garland is let down from the doves' ribbon, swinging to rest */
+.js-cl .cd-garland { opacity: 0; transform: translateY(-14px) rotate(-1.6deg); transform-origin: 50% 0; }
+
+.bl-screen.is-in .bl-head            { animation: blRise 1300ms var(--ease-out) 400ms forwards; }
+.bl-screen.is-in .bl-families .ev-c  { animation: txChar 600ms var(--ease-out) calc(1300ms + var(--li, 0) * 320ms + var(--ci) * 30ms) forwards; }
+.bl-screen.is-in .bl-diamond         { animation: txPop 700ms var(--ease-out) 3100ms forwards; }
+.bl-screen.is-in .bl-rule            { animation: txDraw 1000ms var(--ease-out) 3200ms forwards; }
+.bl-screen.is-in .bl-head--second    { animation-delay: 3600ms; }
+@keyframes blRise { to { opacity: 1; transform: none; filter: blur(0); } }
+.bl-screen.is-in .bl-name            { animation: evRise 1000ms var(--ease-out) 4700ms forwards; }
+.bl-screen.is-in .bl-name + .bl-name { animation-delay: 5000ms; }
+.cd-screen.is-in .cp-couple__n--groom,
+.wishes-screen.is-in .cp-couple__n--groom { animation: blRise 1500ms var(--ease-out) 400ms forwards; }
+.cd-screen.is-in .cp-couple__amp,
+.wishes-screen.is-in .cp-couple__amp { animation: blRise 1100ms var(--ease-out) 700ms forwards; }
+.cd-screen.is-in .cp-couple__n--bride,
+.wishes-screen.is-in .cp-couple__n--bride { animation: blRise 1500ms var(--ease-out) 1000ms forwards; }
+.cd-screen.is-in .cp-sign-date,
+.wishes-screen.is-in .cp-sign-date { animation: evRise 1000ms var(--ease-out) 1400ms forwards; }
+.cd-screen.is-in .cp-mark,
+.wishes-screen.is-in .cp-mark { animation: blRise 1600ms var(--ease-out) 1800ms forwards; }
+
+.cd-screen.is-in .cd-head          { animation: blRise 1400ms var(--ease-out) 500ms forwards; }
+.cd-screen.is-in .cd-garland       { animation: cdHang 2200ms var(--ease-out) 1300ms forwards; }
+.cd-screen.is-in .cd-cal           { animation: evRise 1000ms var(--ease-out) 2800ms forwards; }
+@keyframes cdHang {
+  0%   { opacity: 0; transform: translateY(-14px) rotate(-1.6deg); }
+  35%  { opacity: 1; }
+  55%  { transform: translateY(2px) rotate(0.9deg); }
+  78%  { transform: translateY(0) rotate(-0.35deg); }
+  100% { opacity: 1; transform: none; }
+}
+/* a changing number settles in from above */
+.cd-num.is-tick { animation: cdTick 520ms var(--ease-out); }
+@keyframes cdTick {
+  from { opacity: 0.2; transform: translateY(-0.18em); filter: blur(1.5px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+
+/* ── the close ── */
+.site-footer {
+  position: relative;
+  background: #f3dfd0;
+  padding: 10px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+}
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+.site-credit {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-caps);
+  font-size: clamp(0.64rem, 2vw, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  text-transform: uppercase;
+  color: rgba(110, 26, 46, 0.72);
+}
+.site-credit .site-brand,
+.site-credit a {
+  color: var(--wine);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.site-credit a:hover {
+  color: #8c203b;
+}
+.footer-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.footer-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(110, 26, 46, 0.22);
+  color: var(--wine);
+  background: rgba(110, 26, 46, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.footer-social-btn:hover {
+  transform: translateY(-2px) scale(1.08);
+  border-color: var(--wine);
+  color: #fffaf3;
+  background: var(--wine);
+}
+.footer-social-btn:active {
+  transform: scale(0.95);
+}
+.footer-icon {
+  display: block;
+}
+
+
+/* ============================================================
+   SEAMS — no hard cuts between paintings
+   Each join gets a soft band on both sides, two stacked ramps of one
+   colour (an ease-out, not a flat wash), run a few px PAST the edge so
+   the boundary row sits inside the band's solid end. Colours sampled
+   off the rendered edges (centre 80%, ~1% of rows):
+     hero floor (last frame)  #827150   scratch sky   #e7e0dc
+     scratch floor            #e0c2a9   invite sky    #f8e7df
+   The hero's floor is hard, dark detail (chairs, foliage), and the
+   midpoint of those two would be a muddy beige across a pastel sky — so
+   that join does not meet in the middle: the garden dissolves upward
+   into the scratch sky's own blush, like mist off the lawn.
+   ============================================================ */
+.hero-screen { --seam-bot: #ece3de; }
+.scratch-section { --seam-top: #ece3de; --seam-bot: #ecd5c4; }
+.invite-screen { --seam-top: #ecd5c4; --seam-bot: #fbded0; }
+
+
+.hero-screen::after,
+.scratch-section::before,
+.scratch-section::after,
+.invite-screen::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.hero-screen::after {
+  z-index: 3;
+  bottom: -4px;
+  height: calc(clamp(150px, 26svh, 240px) + 4px);
+  background:
+    linear-gradient(0deg, var(--seam-bot) 0%, transparent 46%),
+    linear-gradient(0deg, var(--seam-bot) 0%, transparent 100%);
+}
+
+.scratch-section::before {
+  z-index: 1;
+  top: -4px;
+  height: calc(clamp(64px, 10svh, 110px) + 4px);
+  background:
+    linear-gradient(180deg, var(--seam-top) 0%, transparent 44%),
+    linear-gradient(180deg, var(--seam-top) 0%, transparent 100%);
+}
+.scratch-section::after {
+  z-index: 1;
+  bottom: -4px;
+  height: calc(clamp(74px, 12svh, 138px) + 4px);
+  background:
+    linear-gradient(0deg, var(--seam-bot) 0%, transparent 44%),
+    linear-gradient(0deg, var(--seam-bot) 0%, transparent 100%);
+  transition: opacity 900ms var(--ease-soft);
+}
+/* while sealed the card IS the end of the page — no band leading on to
+   a section that is not there yet */
+body.is-sealed .scratch-section::after { opacity: 0; }
+
+.invite-screen::before {
+  z-index: 0;
+  top: -4px;
+  height: 32px;
+  background: linear-gradient(180deg, rgba(243, 234, 221, 0.35) 0%, rgba(243, 234, 221, 0) 100%);
+}
+.inv-card { z-index: 1; }
+
+.invite-screen::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  bottom: -4px;
+  height: 32px;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(243, 234, 221, 0.35) 0%, rgba(243, 234, 221, 0) 100%);
+}
+
+/* ── the hand-off as the page moves ──
+   script.js writes --out (0 → 1) as each section scrolls away above the
+   fold, and the outgoing painting settles back while its type lifts and
+   fades — the next section arrives over a scene already receding rather
+   than butting into a still one. */
+.hero-content {
+  opacity: calc(1 - var(--out, 0) * 1.25);
+  translate: 0 calc(var(--out, 0) * -36px);
+}
+.hero-film {
+  scale: calc(1 + var(--out, 0) * 0.06);
+  transform-origin: 50% 100%;
+}
+.scratch-stage {
+  translate: 0 calc(var(--out, 0) * -28px);
+}
+
+
+/* ============================================================
+   TEXT ANIMATIONS — hero, save the date, invitation
+   The same vocabulary as the celebrations: script names WRITTEN ON by a
+   feathered mask travelling left to right, small caps arriving letter by
+   letter (split by script.js into .ev-c), spaced caps TRACKING IN, rules
+   DRAWN out from the centre. Every hidden state sits under html.tx,
+   which the script adds — no script, every line simply set.
+   The scratched date itself is left alone: hiding its letters would have
+   a guest scratching onto a blank card.
+   ============================================================ */
+
+/* the write-on mask, shared */
+html.tx .hn-line,
+html.tx .sh-eyebrow,
+html.tx .inv-name {
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+          mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 250% 100%;
+          mask-size: 250% 100%;
+  -webkit-mask-position: 100% 0;
+          mask-position: 100% 0;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+}
+@keyframes txWrite {
+  from { opacity: 1; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to   { opacity: 1; -webkit-mask-position: 0 0;    mask-position: 0 0; transform: none; }
+}
+@keyframes txChar {
+  from { opacity: 0; transform: translateY(0.5em); filter: blur(3px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes txDraw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes txPop {
+  from { opacity: 0; transform: rotate(45deg) scale(0.2); }
+  to   { opacity: 1; transform: rotate(45deg) scale(1); }
+}
+@keyframes txAmp {
+  from { opacity: 0; transform: scale(0.55) rotate(-10deg); filter: blur(3px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* ── HERO ──
+   Anastasia's capitals swing far outside the line box, and the mask
+   clips to that box: pad it out and pull it back by the same amount,
+   so the layer grows and the layout does not move (the old padding was
+   0 0.2em; 0.45 - 0.25 keeps it). */
+.hn-line { padding: 0.28em 0.45em 0.32em; margin: -0.28em -0.25em -0.32em; }
+
+/* "The wedding of": letter by letter, the container itself held up */
+html.tx .hero-eyebrow.tx-split { opacity: 1; }
+html.tx .hero-eyebrow.tx-split .ev-c { opacity: 0; }
+.hero-screen.is-animated .hero-eyebrow.tx-split { animation: none; }
+.hero-screen.is-animated .hero-eyebrow .ev-c {
+  animation: txChar 700ms var(--ease-out) calc(900ms + var(--ci) * 42ms) forwards;
+}
+/* the names, written on in turn */
+.hero-screen.is-animated .hn-line--groom { animation: txWrite 1900ms var(--ease-soft) 1300ms forwards; }
+.hero-screen.is-animated .hn-amp         { animation: txAmp 1000ms var(--ease-out) 2700ms forwards; }
+.hero-screen.is-animated .hn-line--bride { animation: txWrite 2100ms var(--ease-soft) 2950ms forwards; }
+/* "New Delhi" tracks in from wide */
+.hero-screen.is-animated .hero-place { animation: txTrackPlace 1500ms var(--ease-out) 4300ms forwards; }
+@keyframes txTrackPlace {
+  from { opacity: 0; letter-spacing: 0.45em; text-indent: 0.45em; filter: blur(2px); }
+  to   { opacity: 1; letter-spacing: 0.28em; text-indent: 0.28em; filter: blur(0); }
+}
+
+/* ── SAVE THE DATE ── staged as the card arrives */
+.sh-eyebrow { padding: 0.12em 0.3em 0.22em; margin: -0.12em -0.3em -0.22em; }
+html.tx .sh-eyebrow { opacity: 0; }
+html.tx .sh-rule { transform: scaleX(0); transform-origin: 100% 50%; }
+html.tx .sh-rule:last-child { transform-origin: 0 50%; }
+html.tx .sh-diamond { opacity: 0; }
+html.tx .sh-cta.tx-split .ev-c { opacity: 0; }
+.scratch-section.is-in .sh-eyebrow { animation: txWrite 1900ms var(--ease-soft) 350ms forwards; }
+.scratch-section.is-in .sh-rule { animation: txDraw 1000ms var(--ease-out) 1300ms forwards; }
+.scratch-section.is-in .sh-diamond { animation: txPop 700ms var(--ease-out) 1200ms forwards; }
+.scratch-section.is-in .sh-cta .ev-c {
+  animation: txChar 600ms var(--ease-out) calc(1600ms + var(--ci) * 28ms) forwards;
+}
+/* once struck, the date settles with a breath of gold light across it */
+.scratch-reveal::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 30%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(231, 207, 156, 0.55), transparent);
+  transform: skewX(-18deg);
+  opacity: 0;
+}
+.scratch-aperture.is-revealed .scratch-reveal::after {
+  animation: txDateSheen 1500ms var(--ease-soft) 650ms 1 forwards;
+}
+@keyframes txDateSheen {
+  0%   { left: -40%; opacity: 1; }
+  100% { left: 120%; opacity: 1; }
+}
+
+/* ── THE INVITATION ── the names are written on, slowly (the rest of
+   the card's reveal is in SECTION 4) */
+.inv-name { padding: 0.18em 0.4em 0.26em; margin-left: -0.28em; margin-right: -0.28em; }
+.inv-name--groom { margin-top: calc(2.4cqi - 0.18em); margin-bottom: -0.26em; }
+.inv-name--bride { margin-top: -0.18em; margin-bottom: 0.05em; }
+html.tx .invite-screen.js-gate .inv-name { opacity: 1; }
+.invite-screen.is-revealed .inv-name--bride { animation: txWrite 2600ms var(--ease-soft) var(--d) forwards; }
+.invite-screen.is-revealed .inv-name--groom { animation: txWrite 2400ms var(--ease-soft) var(--d) forwards; }
+
+
+/* ============================================================
+   MUSIC + NAVIGATION
+   Two painted marks, pinned bottom-right — the gramophone plays/pauses,
+   the compass opens the menu. The art IS the button: no plate, a drop
+   shadow off the ink only. They sit under the intro (z 45 < 50) and
+   arrive with the hero (.is-on).
+   ============================================================ */
+.site-controls {
+  position: fixed;
+  z-index: 45;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 900ms var(--ease-soft), transform 900ms var(--ease-out);
+}
+.site-controls.is-on { opacity: 1; transform: none; pointer-events: auto; }
+
+.ctl-btn {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+/* an ivory halo off the ink itself, then a shadow under it — enough to
+   lift the marks off the boughs and garlands they cross, with no plate */
+.ctl-btn img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 5px rgba(255, 249, 238, 0.95))
+    drop-shadow(0 3px 6px rgba(46, 8, 20, 0.42));
+  transition: filter 500ms var(--ease-soft), opacity 500ms var(--ease-soft), transform 600ms var(--ease-out);
+}
+.ctl-btn:active img { transform: scale(0.9); }
+.ctl-btn:focus-visible { outline: 1px solid var(--gold-deep); outline-offset: -2px; }
+
+/* playing: the gramophone rocks on its feet and gold motes rise off the
+   horn (its mouth is up and right of the icon's centre) */
+.ctl-music.is-playing img {
+  transform-origin: 50% 92%;
+  animation: gramoRock 2600ms ease-in-out infinite;
+}
+@keyframes gramoRock {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+.ctl-notes {
+  position: absolute;
+  left: 58%;
+  top: 4px;
+  width: 20px;
+  height: 26px;
+  pointer-events: none;
+}
+.ctl-notes i {
+  position: absolute;
+  bottom: 0;
+  left: 6px;
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  box-shadow: 0 0 4px rgba(255, 236, 190, 0.9);
+  transform: rotate(45deg);
+  opacity: 0;
+}
+.ctl-music.is-playing .ctl-notes i { animation: noteRise 2400ms ease-out infinite; }
+.ctl-music.is-playing .ctl-notes i:nth-child(2) { left: 13px; animation-delay: 800ms; }
+.ctl-music.is-playing .ctl-notes i:nth-child(3) { left: 2px;  animation-delay: 1600ms; }
+@keyframes noteRise {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(45deg) scale(0.6); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(6px, -22px) rotate(45deg) scale(1.1); }
+}
+/* paused: the colour drains a little and a fine wine stroke crosses it */
+.ctl-music:not(.is-playing) img {
+  filter:
+    drop-shadow(0 0 5px rgba(255, 249, 238, 0.95))
+    drop-shadow(0 3px 6px rgba(46, 8, 20, 0.42))
+    saturate(0.7);
+}
+.ctl-music:not(.is-playing)::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 2px;
+  margin: -1px 0 0 -23px;
+  background: var(--wine);
+  box-shadow: 0 0 0 1px rgba(255, 246, 232, 0.85);
+  transform: rotate(-45deg);
+  pointer-events: none;
+}
+
+/* the compass turns a quarter as the menu opens */
+.ctl-nav[aria-expanded="true"] img { transform: rotate(90deg); }
+
+/* ── the menu ── */
+.nav-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 700ms;
+}
+.nav-menu.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transition: visibility 0s;
+}
+.nav-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(36, 6, 16, 0.5);
+  -webkit-backdrop-filter: blur(3px);
+          backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 600ms var(--ease-soft);
+}
+.nav-menu.is-open .nav-scrim { opacity: 1; }
+
+.nav-sheet {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(86%, 350px);
+  overflow-y: auto;
+  padding: calc(64px + env(safe-area-inset-top, 0px)) 32px calc(30px + env(safe-area-inset-bottom, 0px));
+  background:
+    radial-gradient(ellipse 90% 60% at 100% 0%, rgba(247, 214, 214, 0.55), transparent 70%),
+    linear-gradient(180deg, #fdf7ef 0%, #f7eadf 100%);
+  box-shadow: -14px 0 30px rgba(46, 8, 20, 0.28);
+  transform: translateX(104%);
+  transition: transform 700ms var(--ease-out);
+}
+/* a gold rule struck inside the sheet's edge */
+.nav-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(184, 144, 79, 0.55);
+  pointer-events: none;
+}
+.nav-menu.is-open .nav-sheet { transform: none; }
+
+.nav-close {
+  position: absolute;
+  top: calc(20px + env(safe-area-inset-top, 0px));
+  right: 20px;
+  width: 44px;
+  height: 44px;
+}
+.nav-close i {
+  position: absolute;
+  left: 11px;
+  top: 21px;
+  width: 22px;
+  height: 1.5px;
+  background: var(--wine);
+  transform: rotate(45deg);
+}
+.nav-close i + i { transform: rotate(-45deg); }
+.nav-close:focus { outline: none; }
+.nav-close:focus-visible,
+.nav-list a:focus-visible { outline: 1px solid var(--gold-deep); outline-offset: 2px; }
+
+.nav-eyebrow {
+  font-family: var(--font-caps);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.nav-list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.nav-list li + li { border-top: 1px solid rgba(184, 144, 79, 0.28); }
+.nav-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 2px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  color: var(--wine);
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.nav-head {
+  margin-top: 26px;
+  font-family: var(--font-script);
+  font-size: 2.1rem;
+  line-height: 1.1;
+  color: var(--name-ink);
+}
+.nav-list--events { margin-top: 6px; }
+.nav-list--events a { font-size: 1.22rem; padding: 10px 2px; }
+.nav-day {
+  flex: 0 0 56px;
+  font-family: var(--font-date);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.5rem;
+  font-variant-numeric: lining-nums;
+  color: var(--gold-deep);
+}
+.nav-sealed-note {
+  display: none;
+  margin-top: 22px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--olive);
+}
+/* the way on is shut until the date is struck — so is the menu's */
+body.is-sealed .nav-locked { display: none; }
+body.is-sealed .nav-sealed-note { display: block; }
+
+/* the lines arrive one after another as the sheet comes in
+   (--ni is numbered by script.js) */
+.nav-sheet .nav-eyebrow,
+.nav-sheet .nav-list li,
+.nav-sheet .nav-head,
+.nav-sheet .nav-sealed-note {
+  opacity: 0;
+  transform: translateX(18px);
+  transition: opacity 500ms var(--ease-soft), transform 700ms var(--ease-out);
+}
+.nav-menu.is-open .nav-sheet .nav-eyebrow,
+.nav-menu.is-open .nav-sheet .nav-list li,
+.nav-menu.is-open .nav-sheet .nav-head,
+.nav-menu.is-open .nav-sheet .nav-sealed-note {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(180ms + var(--ni, 0) * 55ms);
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+   Everything still arrives, it simply arrives at once. The intro stays
+   a tap — that gate is the guest's own gesture, not motion — and the
+   scratch stays interactive.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-track { animation: none !important; transition: none !important; }
+  .gallery .photo { transition: none !important; }
+  .begin-button .begin-main,
+  .scratch-hint,
+  .scratch-glint::before,
+  .scroll-arrows i { animation: none; }
+  .scroll-arrows i { opacity: 0.8; }
+
+  .hero-screen.is-animated .hero-bough,
+  .hero-screen.is-animated .hero-bough--right { animation: none; opacity: 1; transform: none; }
+  .hero-screen.is-animated .hero-eyebrow,
+  .hero-screen.is-animated .hn-line,
+  .hero-screen.is-animated .hn-amp,
+  .hero-screen.is-animated .hero-place { animation: none; opacity: 1; }
+
+  .date-cta.is-in { animation: none; opacity: 1; }
+  .date-cta.is-in .dc-plate::before { animation: none; }
+  .hero-content, .hero-film, .scratch-stage { translate: none; scale: none; }
+  .hero-content { opacity: 1; }
+
+  .invite-screen.is-revealed .invite-content > *,
+  .invite-screen.is-revealed .inv-word { animation: none; opacity: 1; transform: none; }
+  .invite-screen.js-gate .inv-card { animation: none; opacity: 1; transform: none; }
+
+  /* the celebrations: every card simply set */
+  .events.js-ev .ev-card { transition: none; opacity: 1; transform: none; }
+  .ctl-music.is-playing img,
+  .ctl-music.is-playing .ctl-notes i { animation: none; }
+  .nav-sheet, .nav-scrim, .nav-sheet .nav-eyebrow, .nav-sheet .nav-list li,
+  .nav-sheet .nav-head, .nav-sheet .nav-sealed-note { transition: none !important; }
+  html.tx .ev-c { opacity: 1 !important; animation: none !important; transform: none; filter: none; }
+  html.tx .hn-line,
+  html.tx .sh-eyebrow,
+  html.tx .inv-name { -webkit-mask-image: none; mask-image: none; }
+  html.tx .sh-eyebrow,
+  html.tx .sh-diamond { opacity: 1; animation: none; }
+  html.tx .sh-rule { transform: none; animation: none; }
+  .scratch-aperture.is-revealed .scratch-reveal::after { animation: none; }
+  .hero-screen.is-animated .hero-place { letter-spacing: 0.28em; text-indent: 0.28em; }
+  .events.js-ev .ev-shade,
+  .events.js-ev .ev-foot::before { transition: none; opacity: 1; transform: none; }
+  .events.js-ev .ev-map { background-size: 100% 1px; }
+  .events.js-ev .ev-name { animation: none !important; -webkit-mask-image: none; mask-image: none; }
+  /* the closing pages: set at once; the lamp is shown already lit */
+  .js-cl .bl-head, .js-cl .cd-head, .js-cl .cp-couple__n, .js-cl .cp-couple__amp, .js-cl .cp-sign-date, .js-cl .cp-mark,
+  .js-cl .bl-diamond, .js-cl .bl-rule, .js-cl .bl-name,
+  .js-cl .cd-cal, .js-cl .cd-garland {
+    animation: none !important; opacity: 1; transform: none;
+    -webkit-mask-image: none; mask-image: none; filter: none;
+  }
+  .cd-num.is-tick,
+  .cd-dove,
+  .cd-cal::after { animation: none; }
+}
+
+
+/* ============================================================
+   DESKTOP / TABLET FRAME
+   Designed for a portrait phone only. On wider screens the same layout
+   is locked to a centred 480px column with plain gutters. Every
+   position:fixed element is re-pinned onto the column. Kept LAST so the
+   base rules above cannot out-source it.
+   ============================================================ */
+#device-frame { width: 100%; }
+
+@media (min-width: 600px) {
+  html, body { background: #2a0a14; }
+
+  #device-frame {
+    position: relative;
+    width: 480px;
+    max-width: 100%;
+    margin: 0 auto;
+    background: var(--blush);
+  }
+
+  .intro-screen,
+  .blush-veil,
+  .nav-menu {
+    left: 50%;
+    right: auto;
+    width: 480px;
+    margin-left: -240px;
+  }
+  .site-controls { right: calc(50% - 240px + 8px); }
+}
+
+/* ============================================================
+   SECTION 7: BEST WISHES FOR VATSAL & HAPPY
+   Stationery Wish Form & 3D Interactive Carousel Deck
+   Synced with Google Sheets via /api/wishes
+   ============================================================ */
+.wishes-screen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  padding: clamp(36px, 5vw, 60px) clamp(16px, 4vw, 32px) clamp(50px, 7vw, 75px);
+  text-align: center;
+  /* seamless warm parchment matching the countdown floor */
+  background: #f3dfd0;
+}
+
+.wishes-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.wishes-eyebrow {
+  display: block;
+  font-family: var(--font-caps);
+  font-size: clamp(10px, 1.8vw, 12px);
+  letter-spacing: 0.22em;
+  color: var(--gold-deep);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.wishes-title {
+  font-family: var(--font-script);
+  font-size: clamp(40px, 6vw, 68px);
+  color: var(--name-ink);
+  line-height: 1.15;
+  margin: 0 0 14px;
+  font-weight: 400;
+}
+
+.wishes-subtitle {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(16px, 2.2vw, 20px);
+  line-height: 1.55;
+  color: #725e56;
+  max-width: 540px;
+  margin: 0 auto 34px;
+}
+
+/* The Wish Submission Form */
+.wish-form-wrapper {
+  position: relative;
+  background: #fffcf8;
+  border: 1px solid #d9be9e;
+  box-shadow: 0 10px 30px rgba(90, 40, 45, 0.08);
+  padding: clamp(22px, 4.5vw, 32px);
+  margin-bottom: 44px;
+  text-align: left;
+}
+
+.wish-form-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(184, 144, 79, 0.28);
+  pointer-events: none;
+}
+
+.wish-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.wish-label {
+  font-family: var(--font-caps);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--wine-deep);
+  text-transform: uppercase;
+}
+
+.wish-input,
+.wish-textarea {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.45;
+  color: #3b2c28;
+  background: #fdfaf6;
+  border: 1px solid #d8c2ad;
+  padding: 9px 12px;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.wish-input:focus,
+.wish-textarea:focus {
+  outline: none;
+  border-color: var(--wine);
+  box-shadow: 0 0 0 2px rgba(110, 26, 46, 0.12);
+}
+
+.wish-textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.wish-field-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  font-family: var(--font-caps);
+  letter-spacing: 0.06em;
+  color: #8c7870;
+  margin-top: 4px;
+}
+
+.wish-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #7e1c40, #541123);
+  color: #fffaf3;
+  border: 1px solid #b8904f;
+  font-family: var(--font-caps);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(110, 26, 46, 0.25);
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+.wish-submit-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 18px rgba(110, 26, 46, 0.35);
+}
+
+.wish-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.wish-status {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 16px;
+  margin: 12px 0 0;
+  text-align: center;
+  color: var(--wine);
+  min-height: 22px;
+}
+
+.wish-send-actions {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wish-send-actions[hidden] {
+  display: none;
+}
+.wish-send-heading {
+  margin: 0 0 2px;
+  text-align: center;
+  font-family: var(--font-caps);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.wish-wa-btn,
+.wish-sms-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  font-family: var(--font-caps);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(184, 144, 79, 0.7);
+  transition: filter 0.2s, background-color 0.2s;
+}
+.wish-wa-btn {
+  background: #fffaf3;
+  color: var(--wine);
+}
+.wish-wa-btn:hover {
+  background: #f8ebdd;
+}
+.wish-sms-btn {
+  background: transparent;
+  color: var(--gold-deep);
+  border-color: rgba(184, 144, 79, 0.45);
+}
+.wish-sms-btn:hover {
+  background: rgba(255, 250, 243, 0.65);
+}
+
+.wish-honeypot {
+  display: none;
+  position: absolute;
+  left: -9999px;
+}
+
+/* 3D Living Wishes Deck */
+.wish-carousel-container {
+  position: relative;
+  margin-top: 20px;
+}
+
+.wish-deck {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  min-height: 220px;
+  padding: 10px 0 24px;
+  position: relative;
+  isolation: isolate;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.wish-paper {
+  grid-area: 1/1;
+  width: 90%;
+  max-width: 440px;
+  margin: 0 auto;
+  min-height: 200px;
+  padding: clamp(20px, 4vw, 30px);
+  background: #fffcf8;
+  border: 1px solid rgba(184, 144, 79, 0.35);
+  box-shadow: 0 10px 24px rgba(80, 30, 40, 0.08), 0 2px 6px rgba(80, 30, 40, 0.03);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  position: relative;
+  will-change: transform, opacity, filter;
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+              opacity 0.45s ease,
+              filter 0.45s ease,
+              visibility 0.45s;
+  pointer-events: none;
+}
+
+.wish-paper::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(184, 144, 79, 0.18);
+  pointer-events: none;
+}
+
+.wish-paper-flourish {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.wish-paper-quote {
+  font-family: var(--font-body);
+  font-size: clamp(16.5px, 2.2vw, 19.5px);
+  line-height: 1.6;
+  color: #4b3d39;
+  margin: 0 0 16px;
+  white-space: pre-line;
+  flex-grow: 1;
+}
+
+.wish-paper-author {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.wish-paper-name {
+  font-family: var(--font-script);
+  font-size: clamp(26px, 3.8vw, 34px);
+  color: var(--name-ink);
+  line-height: 1.15;
+  font-style: normal;
+}
+
+.wish-paper.is-current {
+  z-index: 3;
+  transform: translateX(0) scale(1);
+  opacity: 1;
+  filter: blur(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.wish-paper.is-next {
+  z-index: 1;
+  transform: translateX(34%) scale(0.9);
+  opacity: 0.32;
+  filter: blur(0.5px);
+  visibility: visible;
+}
+
+.wish-paper.is-previous {
+  z-index: 0;
+  transform: translateX(-34%) scale(0.9);
+  opacity: 0.18;
+  filter: blur(0.5px);
+  visibility: visible;
+}
+
+.wish-paper.is-hidden {
+  z-index: -1;
+  transform: scale(0.82);
+  opacity: 0;
+  filter: blur(1.5px);
+  visibility: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+              opacity 0.45s ease,
+              filter 0.45s ease,
+              visibility 0s 0.45s;
+}
+
+@media (max-width: 480px) {
+  .wish-paper {
+    width: 92%;
+    min-height: 190px;
+    padding: 20px;
+  }
+  .wish-paper.is-next {
+    transform: translateX(26%) scale(0.92);
+  }
+  .wish-paper.is-previous {
+    transform: translateX(-26%) scale(0.92);
+  }
+}
+
+.wish-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--wine);
+  margin-top: 8px;
+}
+
+.wish-nav[hidden] {
+  display: none;
+}
+
+.wish-nav-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(184, 144, 79, 0.45);
+  background: #fffaf3;
+  color: var(--wine);
+  font-size: 22px;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(80, 30, 40, 0.05);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.wish-nav-btn:hover {
+  background: var(--wine);
+  color: #fffaf3;
+  border-color: var(--wine);
+}
+
+.wish-pagination {
+  font-family: var(--font-caps);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--gold-deep);
+  min-width: 65px;
+}
+
+.wish-deck-status {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 14.5px;
+  color: #8c7870;
+  margin-top: 8px;
+  min-height: 20px;
+}
+
+.wish-deck-status:empty {
+  display: none;
+}

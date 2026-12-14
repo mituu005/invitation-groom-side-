@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="color-scheme" content="only light">
+<style>:root,html,body{color-scheme:only light}</style>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#e6dcd2" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Samkit &amp; Komal &mdash; Wedding Invitation</title>
+
+  <!-- The date stays out of every meta line — it is the scratch card's
+       payoff, and a share preview must not give it away. -->
+  <meta name="description" content="Samkit &amp; Komal invite you to celebrate their wedding in Hyderabad." />
+
+  <!-- og:image is absolute for WhatsApp / iMessage / social scrapers -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Samkit &amp; Komal" />
+  <meta property="og:url" content="https://vatsal-happy.thecreativeaffair.co.in" />
+  <meta property="og:title" content="Samkit &amp; Komal — Wedding Invitation" />
+  <meta property="og:description" content="Samkit &amp; Komal invite you to celebrate their wedding in Hyderabad." />
+  <meta property="og:image" content="https://vatsal-happy.thecreativeaffair.co.in/assets/og_share.jpg" />
+  <meta property="og:image:secure_url" content="https://vatsal-happy.thecreativeaffair.co.in/assets/og_share.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1080" />
+  <meta property="og:image:height" content="1920" />
+  <meta property="og:image:alt" content="Samkit and Komal — wedding invitation" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Samkit &amp; Komal — Wedding Invitation" />
+  <meta name="twitter:description" content="Hyderabad" />
+  <meta name="twitter:image" content="https://vatsal-happy.thecreativeaffair.co.in/assets/og_share.jpg" />
+
+  <!-- Fonts:
+       Anastasia Script   = the couple's two names ONLY (self-hosted, the
+                            subset from prerna-weds-krishna) — big
+                            flourished capitals, a signature hand
+       Great Vibes        = "Save the date"
+       Bodoni Moda        = the struck date on the scratch card
+       Cinzel             = display caps (eyebrows, the CTA)
+       Cormorant Garamond = body, lineage, the request lines -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="preload" as="image" href="assets/intro/intro_sk.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/hero/hero_bg.webp?v=2" />
+
+  <link rel="preload" as="font" type="font/woff2" href="assets/font/anastasia_script.woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=40" />
+</head>
+<body>
+
+<div id="device-frame">
+
+  <!-- ============================================================
+       Section 1: Intro  (tap-to-open envelope)
+       intro.mp4 is an ivory envelope with a pearl-trimmed flap and the
+       red YV wax seal; the tap lifts the flap. The film is silent. When it ends a blush veil
+       comes up over it and hands to the hero.
+       ============================================================ -->
+  <div class="intro-screen" id="introScreen" role="button" tabindex="0" aria-label="Wedding invitation — tap to open">
+    <img
+      id="introPoster"
+      class="intro-video"
+      src="assets/intro/intro_sk.jpg"
+      alt=""
+      aria-hidden="true"
+      draggable="false"
+    />
+
+    <button id="beginButton" class="begin-button" type="button" tabindex="0">
+      <span class="begin-main">Tap to open</span>
+    </button>
+  </div>
+  <div class="blush-veil" id="blushVeil" aria-hidden="true"></div>
+
+
+  <!-- ============================================================
+       Section 2: Hero  (the garden courtyard)
+       hero_bg.mp4 is a pergola garden under a pastel sky: a held camera
+       with the leaves, fountain and peacocks moving. It LOOPS — the file
+       has its last second cross-faded onto its first, baked in, so the
+       wrap is an ordinary frame step (the supplied cut snapped the leaves
+       back every 6.5s).
+       The jasmine boughs (hanging_left / hanging_right) are drawn on the
+       same 941x1672 canvas as each other and hang from the top edge,
+       swaying on their own clocks. The names stand in the open sky
+       between them.
+       ============================================================ -->
+  <section class="hero-screen" id="hero" aria-label="Samkit and Komal">
+    <div class="hero-film" aria-hidden="true">
+      <video
+        class="hero-bg"
+        id="heroBg"
+        src="assets/hero/hero_bg.mp4?v=2"
+        poster="assets/hero/hero_bg.webp?v=2"
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        disablepictureinpicture
+        disableremoteplayback
+      ></video>
+    </div>
+
+    <img class="hero-bough hero-bough--left" src="assets/hero/hanging_left.webp" alt="" aria-hidden="true" draggable="false" />
+    <img class="hero-bough hero-bough--right" src="assets/hero/hanging_right.webp" alt="" aria-hidden="true" draggable="false" />
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">The wedding of</p>
+      <h1 class="hero-names">
+        <span class="hn-line hn-line--groom">Samkit</span>
+        <span class="hn-amp" aria-hidden="true">&amp;</span>
+        <span class="hn-line hn-line--bride">Komal</span>
+      </h1>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span class="scroll-cue-label">Scroll</span>
+      <span class="scroll-arrows"><i></i><i></i><i></i></span>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       Section 3: Scratch the date
+       Every layer here is drawn on the same 941x1672 canvas, so the
+       stage is that aspect and the frame, the foil and the heading are
+       placed in its percentages. The oval aperture was measured off
+       scratch_frame.webp (cream flood-fill): 9.67% / 40.49% / 81.08% /
+       19.56%, held 4px inside so the foil never laps the gold rim.
+       ============================================================ -->
+  <section class="scratch-section" id="scratchSection" aria-label="Scratch to reveal the wedding date">
+    <div class="scratch-bg" aria-hidden="true"></div>
+    <canvas class="petal-canvas" id="petalCanvas" aria-hidden="true"></canvas>
+
+    <div class="scratch-stage" id="scratchStage">
+      <header class="scratch-heading">
+        <p class="sh-eyebrow">Save the date</p>
+        <div class="sh-ornament" aria-hidden="true">
+          <span class="sh-rule"></span><span class="sh-diamond"></span><span class="sh-rule"></span>
+        </div>
+      </header>
+
+      <img class="scratch-frame-img" src="assets/scratch/scratch_frame.webp" alt="" aria-hidden="true" draggable="false" />
+
+      <div class="scratch-aperture" id="scratchAperture">
+        <div class="scratch-reveal" id="scratchReveal" aria-live="polite">
+          <p class="sd-weekday" aria-hidden="true">Tuesday</p>
+          <p class="sd-date" aria-hidden="true">26<sup>th</sup> January</p>
+          <p class="sd-year" aria-hidden="true">2027</p>
+          <span class="sd-sr">Tuesday, 26th January 2027</span>
+        </div>
+
+        <canvas class="scratch-canvas" id="scratchCanvas" aria-label="Scratch here to reveal the wedding date"></canvas>
+        <canvas class="sand-canvas" id="sandCanvas" aria-hidden="true"></canvas>
+        <div class="scratch-glint" aria-hidden="true"></div>
+        <p class="scratch-hint" id="scratchHint" aria-hidden="true">Gently scratch here</p>
+        <div class="scratch-glow" id="scratchGlow" aria-hidden="true"></div>
+      </div>
+
+      <!-- the instruction waits below the frame, where the plate will
+           arrive: one slot, the cue fading as the plate pops into it -->
+      <div class="scratch-after">
+        <p class="sh-cta">Scratch to reveal the date</p>
+        <button class="date-cta" id="dateCta" type="button" aria-label="Open the invitation">
+          <span class="dc-plate" aria-hidden="true"></span>
+          <span class="dc-inner">
+            <span class="dc-ornament" aria-hidden="true"></span>
+            <span class="dc-label">Open the Invitation</span>
+            <span class="dc-ornament" aria-hidden="true"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       Section 4A: Meet the Couple
+       ============================================================ -->
+  <section class="meet-couple-screen" id="meet-couple" aria-label="Meet the Couple">
+    <div class="mc-frame">
+      <span class="ev-corner ev-corner--tl" aria-hidden="true"></span>
+      <span class="ev-corner ev-corner--tr" aria-hidden="true"></span>
+      <span class="ev-corner ev-corner--bl" aria-hidden="true"></span>
+      <span class="ev-corner ev-corner--br" aria-hidden="true"></span>
+
+      <header class="mc-header">
+        <span class="mc-pill">MEET THE COUPLE</span>
+        <div class="mc-rings" aria-hidden="true">
+          <span class="mc-rings-rule"></span>
+          <svg viewBox="0 0 36 20" width="32" height="18" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="13.5" cy="10" r="6.5" />
+            <circle cx="22.5" cy="10" r="6.5" />
+          </svg>
+          <span class="mc-rings-rule"></span>
+        </div>
+      </header>
+
+      <div class="mc-grid">
+        <article class="mc-col mc-col--groom" aria-label="Samkit — The Groom">
+          <div class="mc-photo-wrap mc-photo-wrap--groom">
+            <span class="mc-sticker mc-sticker--shades" aria-hidden="true">
+              <svg viewBox="0 0 40 20" width="30" height="15" fill="none">
+                <path d="M2 7c0-2 2-3 5-3h8c2.2 0 3.4 1.2 3.8 2.8h2.4C21.6 5.2 22.8 4 25 4h8c3 0 5 1 5 3l-1.5 6.5c-.6 2.3-2.6 3.5-5.5 3.5h-4.5c-2.5 0-4.2-1.4-4.8-3.8l-.6-2.4h-2.2l-.6 2.4C17.7 15.6 16 17 13.5 17H9c-2.9 0-4.9-1.2-5.5-3.5L2 7Z" fill="#23201e" stroke="#b8904f" stroke-width="1"/>
+                <path d="M6 7l3 6M28 7l3 6" stroke="#ffffff" stroke-width="1.2" opacity="0.35" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div class="mc-photo-box">
+              <img class="mc-photo mc-photo--groom" src="assets/couple/samkit_groom.jpg" alt="Samkit Mehta — The Groom" loading="lazy" />
+            </div>
+          </div>
+          <h3 class="mc-name mc-name--groom">Samkit</h3>
+          <p class="mc-role mc-role--groom">THE GROOM <span aria-hidden="true">&#128526;</span></p>
+          <p class="mc-bio">A Gujarati by roots and South Indian by influence, he is a delightful mix of logic, ambition and humour. A thinker, dreamer and planner, he believes in turning ideas into reality and likes to keep things organised, planned and right on schedule! A foodie with a witty sense of humour, a philosophical mind and a kind heart beneath his occasionally serious expressions, he believes in building a life where every dream has a plan and every argument has a perfectly logical comeback!</p>
+        </article>
+
+        <article class="mc-col mc-col--bride" aria-label="Komal — The Bride">
+          <div class="mc-photo-wrap mc-photo-wrap--bride">
+            <span class="mc-sticker mc-sticker--jhumka" aria-hidden="true">
+              <svg viewBox="0 0 28 34" width="22" height="27" fill="none">
+                <circle cx="14" cy="5" r="3" fill="#d9a145" stroke="#8a6431" stroke-width="1"/>
+                <path d="M14 8v3M8 19c0-4.5 2.7-7.5 6-7.5s6 3 6 7.5H8Z" fill="#d9a145" stroke="#8a6431" stroke-width="1"/>
+                <path d="M7 19h14" stroke="#8a6431" stroke-width="1.4"/>
+                <circle cx="9" cy="23" r="1.4" fill="#a62a5a"/><circle cx="14" cy="24" r="1.4" fill="#a62a5a"/><circle cx="19" cy="23" r="1.4" fill="#a62a5a"/>
+                <circle cx="11.5" cy="26.5" r="1.2" fill="#e7cf9c"/><circle cx="16.5" cy="26.5" r="1.2" fill="#e7cf9c"/>
+              </svg>
+            </span>
+            <div class="mc-photo-box">
+              <img class="mc-photo mc-photo--bride" src="assets/couple/komal_bride.jpg" alt="Komal Rupani — The Bride" loading="lazy" />
+            </div>
+          </div>
+          <h3 class="mc-name mc-name--bride">Komal</h3>
+          <p class="mc-role mc-role--bride">
+            THE BRIDE
+            <svg viewBox="0 0 24 28" width="12" height="14" fill="none" aria-hidden="true">
+              <circle cx="12" cy="4" r="2.2" fill="#d9a145"/>
+              <path d="M6.5 16c0-4 2.5-7 5.5-7s5.5 3 5.5 7h-11Z" fill="#d9a145" stroke="#8a6431" stroke-width="1"/>
+              <circle cx="8" cy="19.5" r="1.2" fill="#a62a5a"/><circle cx="12" cy="20.5" r="1.2" fill="#a62a5a"/><circle cx="16" cy="19.5" r="1.2" fill="#a62a5a"/>
+            </svg>
+          </p>
+          <p class="mc-bio">A true Sindhi at heart and Ghar Ki Eklauti Beti, she is a delightful blend of warmth, ambition and chulbul charm! Emotional yet straightforward, caring yet fiercely independent, Komal loves capturing little moments, exploring new places and dreaming big. With a heart that feels deeply and a spirit that embraces adventure, she takes life at her own pace, never letting the clock rush her. She lives wholeheartedly, with love, laughter and just the right amount of drama!</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       Section 4B: Our Story — And Then... They Met!
+       ============================================================ -->
+  <section class="our-story-screen" id="our-story" aria-label="Our Story">
+    <div class="os-frame">
+      <span class="ev-corner ev-corner--tl" aria-hidden="true"></span>
+      <span class="ev-corner ev-corner--tr" aria-hidden="true"></span>
+      <span class="ev-corner ev-corner--bl" aria-hidden="true"></span>
+      <span class="ev-corner ev-corner--br" aria-hidden="true"></span>
+
+      <div class="mc-rings" aria-hidden="true">
+        <span class="mc-rings-rule"></span>
+        <svg viewBox="0 0 36 20" width="32" height="18" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="13.5" cy="10" r="6.5" />
+          <circle cx="22.5" cy="10" r="6.5" />
+        </svg>
+        <span class="mc-rings-rule"></span>
+      </div>
+
+      <h2 class="os-title">OUR STORY</h2>
+
+      <div class="os-clocks" aria-hidden="true">
+        <svg viewBox="0 0 220 76" width="210" height="72" fill="none">
+          <!-- Left Sage Clock -->
+          <circle cx="48" cy="38" r="24" fill="#e5eee1" stroke="#b8904f" stroke-width="2"/>
+          <circle cx="48" cy="38" r="20" stroke="#72826b" stroke-width="0.8" stroke-dasharray="1.5 3.5"/>
+          <path d="M48 38 L40 31 M48 38 L58 27" stroke="#2f3d2d" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="48" cy="38" r="2.2" fill="#b8904f"/>
+          <!-- Right Blush Clock -->
+          <circle cx="172" cy="38" r="24" fill="#fae2e4" stroke="#b8904f" stroke-width="2"/>
+          <circle cx="172" cy="38" r="20" stroke="#a66873" stroke-width="0.8" stroke-dasharray="1.5 3.5"/>
+          <path d="M172 38 L167 25 M172 38 L180 51" stroke="#5a1c2d" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="172" cy="38" r="2.2" fill="#b8904f"/>
+          <!-- Heart wire connecting both clocks -->
+          <path d="M72 40 C86 52, 102 48, 110 38 C116 30, 118 22, 110 20 C102 18, 101 28, 110 38 C119 48, 134 52, 148 40" stroke="#b8904f" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- Little accent ticks -->
+          <path d="M16 20l4 3M14 31l4 1M204 20l-4 3M206 31l-4 1" stroke="#b8904f" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <p class="os-subhead">AND THEN... THEY MET!</p>
+      <p class="os-tagline">When Sindhi Standard Time meets Gujarati Punctuality!</p>
+
+      <div class="os-photo-wrap">
+        <img class="os-photo" src="assets/couple/samkit_komal_story.jpg" alt="Samkit and Komal together" loading="lazy" />
+      </div>
+
+      <div class="os-story-copy">
+        <p>She brought the drama, he brought the logic.
+        She brought the spontaneity, he brought the plans.
+        And together? They brought a whole new meaning to opposites attract!</p>
+
+        <div class="os-heart-div" aria-hidden="true"><span></span><i>&#9825;</i><span></span></div>
+
+        <p>A little teasing, endless laughter, occasional debates and a story full of unexpected turns.</p>
+
+        <div class="os-heart-div" aria-hidden="true"><span></span><i>&#9825;</i><span></span></div>
+
+        <p>Different personalities, different perspectives, but one common destination &mdash; a lifetime of love, laughter and togetherness!</p>
+
+        <div class="os-heart-div" aria-hidden="true"><span></span><i>&#9825;</i><span></span></div>
+
+        <p>Two different clocks, two different cultures, one perfectly timed love story!</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       Section 4C: The invitation
+       Text is sized in cqi off the card's own width, so the whole leaf
+       scales as one piece and the lines never re-break between phones.
+       ============================================================ -->
+  <section class="invite-screen" id="invite" aria-label="Wedding invitation">
+    <div class="inv-card">
+      <img class="inv-card__paper" src="assets/invite/invite_card.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" />
+
+      <div class="invite-content">
+        <img class="inv-mark" src="assets/invite/lord_Ganesha.webp" alt="Lord Ganesha" width="1254" height="1254" />
+
+        <p class="inv-sacred">||&nbsp;SHREE GANESHAYA NAMAH&nbsp;||</p>
+        <p class="inv-sacred">||&nbsp;SHREE PARSHWANATHAY NAMAH&nbsp;||</p>
+
+        <p class="inv-blessing-head">We Cordially Invite You</p>
+
+        <p class="inv-request" data-split="words">Together with our beloved families,<br>we request the honour of your gracious<br>presence to celebrate the wedding of</p>
+
+        <h2 class="inv-name inv-name--groom">Samkit Mehta</h2>
+        <p class="inv-parents inv-parents--groom"><span class="inv-relation">Son of</span><br>Smt. Mamta Ben Mehta &amp; Mahendra Bhai Mehta</p>
+
+        <p class="inv-amp" aria-hidden="true">With</p>
+
+        <h2 class="inv-name inv-name--bride">Komal Rupani</h2>
+        <p class="inv-parents inv-parents--bride"><span class="inv-relation">Daughter of</span><br>Smt. Bhavana Ben Rupani &amp; Mahesh Bhai Rupani</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       Section 5: The celebrations
+       Two decorated event cards per page, each paired with a small icon
+       and a function-specific bride & groom vignette.
+       ============================================================ -->
+  <section class="events" id="events" aria-label="The celebrations">
+
+    <!-- Page 1: Phoolon ki Holi (Haldi) + Shaam-e-Sangeet -->
+    <div class="ev-page" id="ev-page-1">
+      <div class="ev-toran" aria-hidden="true">
+        <svg viewBox="0 0 400 44" preserveAspectRatio="none">
+          <path d="M0 6 Q50 30 100 6 Q150 30 200 6 Q250 30 300 6 Q350 30 400 6" fill="none" stroke="#c89038" stroke-width="1.5" opacity="0.65"/>
+          <path d="M0 6 Q50 28 100 6 Q150 28 200 6 Q250 28 300 6 Q350 28 400 6" fill="none" stroke="#e89a25" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="1 10"/>
+          <path d="M0 6 Q50 28 100 6 Q150 28 200 6 Q250 28 300 6 Q350 28 400 6" fill="none" stroke="#f6c445" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 10"/>
+          <g fill="#7a8c5a" opacity="0.85">
+            <path d="M48 20 L52 30 L44 30 Z"/><path d="M148 20 L152 30 L144 30 Z"/>
+            <path d="M248 20 L252 30 L244 30 Z"/><path d="M348 20 L352 30 L344 30 Z"/>
+          </g>
+          <g fill="#c9953e">
+            <circle cx="50" cy="34" r="3"/><circle cx="150" cy="34" r="3"/>
+            <circle cx="250" cy="34" r="3"/><circle cx="350" cy="34" r="3"/>
+            <circle cx="100" cy="14" r="2.5"/><circle cx="200" cy="14" r="2.5"/><circle cx="300" cy="14" r="2.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <header class="ev-page-head">
+        <span class="ev-page-eyebrow">The Celebrations</span>
+      </header>
+
+      <article class="ev-card" id="ev-haldi" aria-label="Phoolon ki Holi (Haldi)">
+        <span class="ev-corner ev-corner--tl" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--tr" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--bl" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--br" aria-hidden="true"></span>
+
+        <div class="ev-portrait">
+          <img class="ev-photo" src="assets/event/ev_haldi_couple.jpg" alt="Samkit and Komal — Phoolon ki Holi (Haldi)" loading="lazy" />
+        </div>
+
+        <div class="ev-body">
+          <div class="ev-title-row">
+            <span class="ev-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="2.3" />
+                <path d="M12 4c1.3 1.8 1.3 3.7 0 5-1.3-1.3-1.3-3.2 0-5Z" />
+                <path d="M12 20c1.3-1.8 1.3-3.7 0-5-1.3 1.3-1.3 3.2 0 5Z" />
+                <path d="M4 12c1.8-1.3 3.7-1.3 5 0-1.3 1.3-3.2 1.3-5 0Z" />
+                <path d="M20 12c-1.8-1.3-3.7-1.3-5 0 1.3 1.3 3.2 1.3 5 0Z" />
+              </svg>
+            </span>
+            <h3 class="ev-title">Phoolon ki Holi <span class="ev-sub">(Haldi)</span></h3>
+          </div>
+          <p class="ev-tagline">Turmeric &bull; Golden Hues &bull; Flower Showers &bull; New Beginnings</p>
+          <div class="ev-meta">
+            <span class="ev-when">25<sup>th</sup> Jan, Monday &middot; 11:30 AM</span>
+          </div>
+          <p class="ev-loc">Moksh Banquet Hall, Hyderabad</p>
+          <a class="ev-map" href="https://maps.google.com/?q=Moksh+Banquet+Hall,+Hyderabad" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </article>
+
+      <article class="ev-card ev-card--flip" id="ev-sangeet" aria-label="Shaam-e-Sangeet">
+        <span class="ev-corner ev-corner--tl" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--tr" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--bl" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--br" aria-hidden="true"></span>
+
+        <div class="ev-portrait">
+          <img class="ev-photo ev-photo--sangeet" src="assets/event/garba.webp" alt="Samkit and Komal — Shaam-e-Sangeet" loading="lazy" />
+        </div>
+
+        <div class="ev-body">
+          <div class="ev-title-row">
+            <span class="ev-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 17.5a2.3 2.3 0 1 1-4.6 0 2.3 2.3 0 0 1 4.6 0Z" />
+                <path d="M18.5 15.5a2.3 2.3 0 1 1-4.6 0 2.3 2.3 0 0 1 4.6 0Z" />
+                <path d="M9 17.5V6.5l9.5-2v11" />
+                <path d="M9 10.5l9.5-2" />
+              </svg>
+            </span>
+            <h3 class="ev-title ev-title--caps">SHAAM-E-SANGEET</h3>
+          </div>
+          <p class="ev-tagline">Lights &bull; Camera &bull; Dhol &bull; Drama &bull; Dhun &bull; Desi Thumkas</p>
+          <div class="ev-meta">
+            <span class="ev-when">25<sup>th</sup> Jan, Monday</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Page 2: The 'Yes Moment' (Engagement) + Shubh Vivah: Baarat -->
+    <div class="ev-page" id="ev-page-2">
+      <div class="ev-toran" aria-hidden="true">
+        <svg viewBox="0 0 400 44" preserveAspectRatio="none">
+          <path d="M0 6 Q50 30 100 6 Q150 30 200 6 Q250 30 300 6 Q350 30 400 6" fill="none" stroke="#c89038" stroke-width="1.5" opacity="0.65"/>
+          <path d="M0 6 Q50 28 100 6 Q150 28 200 6 Q250 28 300 6 Q350 28 400 6" fill="none" stroke="#d97b8d" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="1 11"/>
+          <path d="M0 6 Q50 28 100 6 Q150 28 200 6 Q250 28 300 6 Q350 28 400 6" fill="none" stroke="#fff2e4" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 11"/>
+          <g fill="#c9953e">
+            <circle cx="50" cy="31" r="2.8"/><circle cx="150" cy="31" r="2.8"/>
+            <circle cx="250" cy="31" r="2.8"/><circle cx="350" cy="31" r="2.8"/>
+          </g>
+        </svg>
+      </div>
+
+      <article class="ev-card" id="ev-engagement" aria-label="The ‘Yes Moment’ (Engagement)">
+        <span class="ev-corner ev-corner--tl" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--tr" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--bl" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--br" aria-hidden="true"></span>
+
+        <div class="ev-portrait">
+          <img class="ev-photo" src="assets/event/ev_engagement_couple.jpg" alt="Samkit and Komal — Engagement" loading="lazy" />
+        </div>
+
+        <div class="ev-body">
+          <div class="ev-title-row">
+            <span class="ev-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9.2" cy="13.5" r="4.4" />
+                <circle cx="14.8" cy="13.5" r="4.4" />
+                <path d="M12 5.2l1.5 1.7L12 8.6l-1.5-1.7L12 5.2Z" />
+              </svg>
+            </span>
+            <h3 class="ev-title">The &lsquo;Yes Moment&rsquo; <span class="ev-sub">(Engagement)</span></h3>
+          </div>
+          <p class="ev-tagline">Two Hearts &bull; Two Rings &bull; One Promise &bull; Forever Together</p>
+          <div class="ev-meta">
+            <span class="ev-when">25<sup>th</sup> Jan, Monday &middot; 6:30 PM</span>
+          </div>
+          <p class="ev-loc">Seven Lake View Hotel, Hyderabad</p>
+          <a class="ev-map" href="https://maps.google.com/?q=Seven+Lake+View+Hotel,+Hyderabad" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </article>
+
+      <article class="ev-card ev-card--flip" id="ev-baarat" aria-label="Baarat">
+        <span class="ev-corner ev-corner--tl" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--tr" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--bl" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--br" aria-hidden="true"></span>
+
+        <div class="ev-portrait">
+          <img class="ev-photo" src="assets/event/ev_baarat_groom.jpg" alt="Samkit — Baarat procession" loading="lazy" />
+        </div>
+
+        <div class="ev-body">
+          <div class="ev-title-row">
+            <span class="ev-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 11.5c0-3.8 3.1-6.2 7-6.2s7 2.4 7 6.2H5Z" />
+                <path d="M12 3.2v2.1M12 11.5v7.5M9.5 19h5" />
+              </svg>
+            </span>
+            <h3 class="ev-title">Baarat</h3>
+          </div>
+          <div class="ev-meta">
+            <span class="ev-when">26<sup>th</sup> Jan 2027 &middot; 11:30 AM</span>
+          </div>
+          <p class="ev-desc">The celebratory arrival procession of the groom with exuberant music, beats, and joyous dancing.</p>
+          <p class="ev-loc">Jalvihar, Necklace Road, Hyderabad</p>
+          <a class="ev-map" href="https://maps.google.com/?q=Jalvihar,+Necklace+Road,+Hyderabad" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Page 3: Shubh Vivah — Wedding Ceremony + Phere -->
+    <div class="ev-page" id="ev-page-3">
+      <div class="ev-toran" aria-hidden="true">
+        <svg viewBox="0 0 400 44" preserveAspectRatio="none">
+          <path d="M0 6 Q50 30 100 6 Q150 30 200 6 Q250 30 300 6 Q350 30 400 6" fill="none" stroke="#c89038" stroke-width="1.5" opacity="0.65"/>
+          <path d="M0 6 Q50 28 100 6 Q150 28 200 6 Q250 28 300 6 Q350 28 400 6" fill="none" stroke="#b62445" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="1 11"/>
+          <path d="M0 6 Q50 28 100 6 Q150 28 200 6 Q250 28 300 6 Q350 28 400 6" fill="none" stroke="#f6c445" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 11"/>
+          <g fill="#7a8c5a" opacity="0.85">
+            <path d="M48 20 L52 30 L44 30 Z"/><path d="M148 20 L152 30 L144 30 Z"/>
+            <path d="M248 20 L252 30 L244 30 Z"/><path d="M348 20 L352 30 L344 30 Z"/>
+          </g>
+          <g fill="#c9953e">
+            <circle cx="50" cy="34" r="3"/><circle cx="150" cy="34" r="3"/>
+            <circle cx="250" cy="34" r="3"/><circle cx="350" cy="34" r="3"/>
+          </g>
+        </svg>
+      </div>
+
+      <header class="ev-page-head">
+        <span class="ev-page-eyebrow">Shubh Vivah</span>
+        <p class="ev-page-day">Tuesday, 26<sup>th</sup> January 2027</p>
+      </header>
+
+      <article class="ev-card" id="ev-wedding" aria-label="Wedding Ceremony">
+        <span class="ev-corner ev-corner--tl" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--tr" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--bl" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--br" aria-hidden="true"></span>
+
+        <div class="ev-portrait">
+          <img class="ev-photo" src="assets/event/ev_wedding_couple.jpg" alt="Samkit and Komal — Wedding Ceremony" loading="lazy" />
+        </div>
+
+        <div class="ev-body">
+          <div class="ev-title-row">
+            <span class="ev-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 9.5c2.5-3.2 5-4.5 7.5-4.5s5 1.3 7.5 4.5" />
+                <path d="M6.5 9.5v9.5M17.5 9.5v9.5M4.5 19h15" />
+                <path d="M10 13.5c0-1.1.9-2 2-2s2 .9 2 2c0 1.4-2 3-2 3s-2-1.6-2-3Z" />
+              </svg>
+            </span>
+            <h3 class="ev-title">Wedding Ceremony</h3>
+          </div>
+          <div class="ev-meta">
+            <span class="ev-when">26<sup>th</sup> Jan 2027 &middot; 1:00 PM</span>
+          </div>
+          <p class="ev-note">(Followed By Lunch)</p>
+        </div>
+      </article>
+
+      <article class="ev-card ev-card--flip" id="ev-phere" aria-label="Phere">
+        <span class="ev-corner ev-corner--tl" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--tr" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--bl" aria-hidden="true"></span>
+        <span class="ev-corner ev-corner--br" aria-hidden="true"></span>
+
+        <div class="ev-portrait">
+          <img class="ev-photo ev-photo--phere" src="assets/event/wedding.webp" alt="Samkit and Komal — Phere" loading="lazy" />
+        </div>
+
+        <div class="ev-body">
+          <div class="ev-title-row">
+            <span class="ev-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3.8c1.9 2.3 3.5 4.2 3.5 6.7a3.5 3.5 0 0 1-7 0c0-1.5.6-2.9 1.7-4 .2 1.1.9 1.8 1.5 1.8.6 0 1-.6 1-1.5 0-1-.3-1.9-.7-3Z" />
+                <path d="M6.5 16.5h11l-1.3 2.8H7.8l-1.3-2.8Z" />
+              </svg>
+            </span>
+            <h3 class="ev-title">Phere</h3>
+          </div>
+          <div class="ev-meta">
+            <span class="ev-when">26<sup>th</sup> Jan 2027 &middot; 4:30 PM</span>
+          </div>
+          <p class="ev-desc">The sacred nuptial vows and auspicious wedding rituals uniting Samkit and Komal forever in marriage.</p>
+          <p class="ev-loc">Jalvihar Glass House Lawn, Necklace Road, Hyderabad</p>
+          <a class="ev-map" href="https://maps.google.com/?q=Jalvihar+Glass+House+Lawn,+Necklace+Road,+Hyderabad" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </article>
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+       Section 6: The countdown
+       bg_maps.mp4 is NOT a loop: a crystal lamp lights and the paper
+       warms over ~4s, then it holds. It plays once when the guest
+       arrives and rests on its last frame (bg_maps_end.webp is that
+       frame, for reduced motion). The garland's four pendants were
+       measured off countdown_element.webp (cream interiors, % of the
+       2120x742 art) — each number sits in its own pendant.
+       The clock counts to the baraat, 22 Nov 2026 7:30 PM IST. Only the
+       heading, the clock and the calendar button (client's brief).
+       ============================================================ -->
+  <section class="cd-screen" id="countdown" aria-label="Countdown to the wedding">
+    <div class="cd-film" aria-hidden="true">
+      <video class="cd-bg" id="cdFilm" data-src="assets/maps_and_countdown/bg_maps.mp4" poster="assets/maps_and_countdown/bg_maps.webp" muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+    </div>
+
+    <div class="cd-content">
+      <div class="cd-main">
+      <h2 class="cd-head">Countdown to Forever</h2>
+
+      <div class="cd-garland" id="countdownClock" role="timer" aria-live="off">
+        <img class="cd-garland__art" src="assets/maps_and_countdown/countdown_garland.webp" alt="" aria-hidden="true" width="1200" height="420" draggable="false" />
+        <!-- the doves are cut out of the garland onto their own full-size
+             layers, so each can bob on its beak, which holds the ribbon -->
+        <img class="cd-dove cd-dove--l" src="assets/maps_and_countdown/countdown_dove_l.webp" alt="" aria-hidden="true" width="1200" height="420" draggable="false" />
+        <img class="cd-dove cd-dove--r" src="assets/maps_and_countdown/countdown_dove_r.webp" alt="" aria-hidden="true" width="1200" height="420" draggable="false" />
+        <div class="cd-cell cd-cell--1"><span class="cd-num" data-unit="d">00</span><span class="cd-lbl">Days</span></div>
+        <div class="cd-cell cd-cell--2"><span class="cd-num" data-unit="h">00</span><span class="cd-lbl">Hours</span></div>
+        <div class="cd-cell cd-cell--3"><span class="cd-num" data-unit="m">00</span><span class="cd-lbl">Minutes</span></div>
+        <div class="cd-cell cd-cell--4"><span class="cd-num" data-unit="s">00</span><span class="cd-lbl">Seconds</span></div>
+      </div>
+      <p class="cd-done" id="countdownDone" hidden>The celebrations have begun</p>
+
+      <!-- Google Calendar template link: the wedding, 26 Jan 2027 -->
+      <a class="cd-cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Samkit%20%26%20Komal%20%E2%80%94%20Wedding&amp;dates=20270126T060000Z%2F20270126T153000Z&amp;ctz=Asia%2FKolkata&amp;details=Wedding%20celebrations%20of%20Samkit%20%26%20Komal%20at%20Jalvihar%2C%20Necklace%20Road%2C%20Hyderabad.&amp;location=Jalvihar%2C%20Necklace%20Road%2C%20Hyderabad" target="_blank" rel="noopener">
+        <span class="cd-cal__label">Add to Google Calendar</span>
+      </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Section 7: Best Wishes for Samkit & Komal
+       Living Wishes Wall & 3D Interactive Carousel Deck
+       Connected to Google Sheets & Edge Cache via /api/wishes
+       ============================================================ -->
+  <section class="wishes-screen" id="wishes" aria-label="Wishes and Blessings for Samkit and Komal">
+    <div class="wishes-inner">
+      <div class="wishes-header">
+        <span class="wishes-eyebrow">WORDS OF LOVE &amp; BLESSINGS</span>
+        <h2 class="wishes-title">Wishes for Samkit &amp; Komal</h2>
+        <p class="wishes-subtitle">Leave your warmest blessings for the couple. Your words of love will shine for all guests and stay forever in our memory book.</p>
+      </div>
+
+      <!-- The Wish Submission Form -->
+      <div class="wish-form-wrapper">
+        <form class="wish-form" id="wishForm" novalidate>
+          <!-- Anti-bot honeypot -->
+          <div class="wish-honeypot" aria-hidden="true">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="wish-field">
+            <label class="wish-label" for="wishName">YOUR NAME</label>
+            <input class="wish-input" id="wishName" type="text" placeholder="e.g. Rajesh &amp; Sunita Shah" required maxlength="60" autocomplete="name" />
+          </div>
+
+          <div class="wish-field">
+            <label class="wish-label" for="wishMessage">YOUR BLESSING</label>
+            <textarea class="wish-textarea" id="wishMessage" rows="3" placeholder="Write your heartfelt blessing and love for the couple..." required maxlength="250"></textarea>
+            <div class="wish-field-footer">
+              <span class="wish-note">Visible to all guests ✦ Saved for the couple</span>
+              <span class="wish-char-count" id="wishCharCount">0 / 250</span>
+            </div>
+          </div>
+
+          <button class="wish-submit-btn" id="wishSubmitBtn" type="submit">
+            <span class="wish-submit-text">Send Blessing ✦</span>
+          </button>
+          <p class="wish-status" id="wishStatus" role="status" aria-live="polite"></p>
+          <div class="wish-send-actions" id="wishSendActions" hidden></div>
+        </form>
+      </div>
+
+      <!-- 3D Interactive Carousel Deck of Wishes -->
+      <div class="wish-carousel-container" id="wishCarouselContainer">
+        <div class="wish-deck" id="wishDeck" tabindex="0" aria-label="Guest wishes carousel. Swipe or use arrow keys to navigate.">
+          <!-- Cards rendered by JavaScript -->
+        </div>
+
+        <nav class="wish-nav" id="wishNav" aria-label="Wishes navigation">
+          <button class="wish-nav-btn wish-nav-prev" id="wishPrevBtn" type="button" aria-label="Previous wish">‹</button>
+          <span class="wish-pagination" id="wishPagination" role="status" aria-live="polite">01 / 01</span>
+          <button class="wish-nav-btn wish-nav-next" id="wishNextBtn" type="button" aria-label="Next wish">›</button>
+        </nav>
+        <p class="wish-deck-status" id="wishDeckStatus"></p>
+      </div>
+
+      <!-- the sign-off: the couple, and the day -->
+      <div class="cp-sign">
+        <p class="cp-couple" aria-label="Samkit and Komal"><span class="cp-couple__n cp-couple__n--groom">Samkit</span><span class="cp-couple__amp" aria-hidden="true">&amp;</span><span class="cp-couple__n cp-couple__n--bride">Komal</span></p>
+        <p class="cp-sign-date"><span class="cp-sign-rule" aria-hidden="true"></span><span>26<sup>th</sup> January 2027</span><span class="cp-sign-rule" aria-hidden="true"></span></p>
+        <!-- the couple's monogram -->
+        <img class="cp-mark" src="assets/intro/sk_monogram_gold.png" alt="" aria-hidden="true" width="1248" height="832" loading="lazy" decoding="async" draggable="false" />
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="site-credit">
+        Crafted by <span class="site-brand">Vowmotion</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       Music + the way around
+       The gramophone plays/pauses music.mp3; the compass opens a menu of
+       the sections. Both arrive with the hero (they sit under the intro
+       until then) and are pinned to the 480px column on desktop.
+       No autoplay and no crossorigin on the <audio> (R2 has no CORS):
+       the envelope's tap starts it — see startMusic() in script.js.
+       ============================================================ -->
+  <audio id="bgMusic" src="assets/music/music.mp3" loop preload="auto" aria-hidden="true"></audio>
+
+  <div class="site-controls" id="siteControls">
+    <button class="ctl-btn ctl-music" id="musicBtn" type="button" aria-label="Pause music" aria-pressed="true">
+      <img src="assets/music/music_icon_web.webp" alt="" width="189" height="200" draggable="false" />
+      <span class="ctl-notes" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <button class="ctl-btn ctl-nav" id="navBtn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="navMenu">
+      <img src="assets/music/navigation_button_web.webp" alt="" width="240" height="240" draggable="false" />
+    </button>
+  </div>
+
+  <nav class="nav-menu" id="navMenu" aria-label="Sections" aria-hidden="true">
+    <div class="nav-scrim" data-nav-close></div>
+    <div class="nav-sheet">
+      <button class="nav-close" type="button" aria-label="Close the menu" data-nav-close><i></i><i></i></button>
+      <p class="nav-eyebrow">Samkit &amp; Komal</p>
+      <ul class="nav-list">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#scratchSection">Save the Date</a></li>
+        <li class="nav-locked"><a href="#meet-couple">Meet the Couple</a></li>
+        <li class="nav-locked"><a href="#our-story">Our Story</a></li>
+        <li class="nav-locked"><a href="#invite">The Invitation</a></li>
+      </ul>
+      <p class="nav-head nav-locked">The Celebrations</p>
+      <ul class="nav-list nav-list--events nav-locked">
+        <li><a href="#ev-haldi"><span class="nav-day">25<sup>th</sup></span><span class="nav-ev">Phoolon ki Holi</span></a></li>
+        <li><a href="#ev-sangeet"><span class="nav-day">25<sup>th</sup></span><span class="nav-ev">Shaam-e-Sangeet</span></a></li>
+        <li><a href="#ev-engagement"><span class="nav-day">25<sup>th</sup></span><span class="nav-ev">The ‘Yes Moment’</span></a></li>
+        <li><a href="#ev-baarat"><span class="nav-day">26<sup>th</sup></span><span class="nav-ev">Baarat</span></a></li>
+        <li><a href="#ev-wedding"><span class="nav-day">26<sup>th</sup></span><span class="nav-ev">Wedding Ceremony</span></a></li>
+        <li><a href="#ev-phere"><span class="nav-day">26<sup>th</sup></span><span class="nav-ev">Phere</span></a></li>
+      </ul>
+      <ul class="nav-list nav-list--close nav-locked">
+        <li><a href="#countdown">The Countdown</a></li>
+        <li><a href="#wishes">Best Wishes</a></li>
+      </ul>
+      <p class="nav-sealed-note">Scratch the date to open the rest</p>
+    </div>
+  </nav>
+
+</div><!-- /device-frame -->
+
+<script src="script.js?v=30" defer></script>
+</body>
+</html>
